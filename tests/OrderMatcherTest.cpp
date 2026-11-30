@@ -494,7 +494,7 @@ std::pair<int64_t, std::vector<Order>> randomOrder(OrderSide side,
 TEST(OrderMatcherTest, PerformanceTest) {
     // random mid price
     // choose next 1000000 levels, random 10 orders with 10 price
-    srand(time(nullptr));
+    srand(42u);
     const int iteration = 30;
     const int book_depth = 1e5;
 
