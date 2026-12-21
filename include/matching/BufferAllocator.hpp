@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstring>
 #include <memory>
 #include <stdexcept>
 #include <vector>
@@ -61,12 +62,14 @@ class BufferAllocator {
     void deallocate(T* p, std::size_t n) noexcept { pool_->free(p); }
 
     template <typename U>
-    bool operator==(const BufferAllocator<U, MemoryPool>& other) const noexcept {
+    bool operator==(
+        const BufferAllocator<U, MemoryPool>& other) const noexcept {
         return pool_ == other.pool_;
     }
 
     template <typename U>
-    bool operator!=(const BufferAllocator<U, MemoryPool>& other) const noexcept {
+    bool operator!=(
+        const BufferAllocator<U, MemoryPool>& other) const noexcept {
         return pool_ != other.pool_;
     }
 

@@ -1,6 +1,6 @@
-#include <algorithm>
 #include <gtest/gtest.h>
 
+#include <algorithm>
 #include <cstdlib>
 #include <ios>
 #include <iterator>
@@ -513,6 +513,10 @@ TEST(OrderMatcherTest, PerformanceTest) {
     std::vector<L2Data> result_l2_data;
     std::vector<MatchedOrder> expect_matches;
     std::vector<MatchedOrder> result_match_orders;
+    expect_l2s.reserve(50000000);
+    result_l2_data.reserve(50000000);
+    expect_matches.reserve(60000000);
+    result_match_orders.reserve(60000000);
     bool l2_consumer_stop = false;
     auto l2_consumer = [&]() {
         while (!l2_consumer_stop ||
@@ -529,6 +533,7 @@ TEST(OrderMatcherTest, PerformanceTest) {
     auto metrics_recorder = std::make_shared<MetricsRecorder>(metrics_buffer);
 
     std::vector<int64_t> latencies;
+    latencies.reserve(70000000);
     bool metrics_consumer_stop = false;
     auto metrics_consumer = [&]() {
         while (!metrics_consumer_stop || metrics_buffer->canRead()) {
@@ -546,7 +551,8 @@ TEST(OrderMatcherTest, PerformanceTest) {
     // PROCESS
 
     for (int i = 0; i < iteration; ++i) {
-        if (result_match_orders.size() > 10000) order_matcher.setMetricsRecorder(metrics_recorder);
+        if (result_match_orders.size() > 10000)
+            order_matcher.setMetricsRecorder(metrics_recorder);
         uint64_t mid_price = randInt<uint64_t, 1000000, 9000000>();
         std::vector<Order> orders;
 
@@ -575,7 +581,8 @@ TEST(OrderMatcherTest, PerformanceTest) {
 
                     cur_qty += maker_order.quantity_;
                     bool flush =
-                        (asks.empty() || asks.begin()->first > mid_price) || (cur_qty >= max_single_order_qty);
+                        (asks.empty() || asks.begin()->first > mid_price) ||
+                        (cur_qty >= max_single_order_qty);
 
                     expect_matches.push_back(
                         MatchedOrder{.order_id_ = maker_order.order_id_,
@@ -621,10 +628,10 @@ TEST(OrderMatcherTest, PerformanceTest) {
                     }
                     last_order_price = maker_order.price_;
 
-
                     cur_qty += maker_order.quantity_;
                     bool flush =
-                        (bids.empty() || bids.begin()->first <= mid_price) || (cur_qty >= max_single_order_qty);
+                        (bids.empty() || bids.begin()->first <= mid_price) ||
+                        (cur_qty >= max_single_order_qty);
                     expect_matches.push_back(
                         MatchedOrder{.order_id_ = maker_order.order_id_,
                                      .quantity_ = maker_order.quantity_,
@@ -710,10 +717,10 @@ TEST(OrderMatcherTest, PerformanceTest) {
 
     ASSERT_EQ(expect_matches.size(), result_match_orders.size());
     for (int i = 0; i < expect_matches.size(); ++i) {
-        //auto x = expect_matches[i];
-        //auto y = result_match_orders[i];
-        //assert(x == y);
-        //assert(order_map[x.order_id_].order_id_ == x.order_id_);
+        // auto x = expect_matches[i];
+        // auto y = result_match_orders[i];
+        // assert(x == y);
+        // assert(order_map[x.order_id_].order_id_ == x.order_id_);
         ASSERT_EQ(expect_matches[i], result_match_orders[i]);
     }
     ASSERT_EQ(expect_l2s.size(), result_l2_data.size());
@@ -721,16 +728,25 @@ TEST(OrderMatcherTest, PerformanceTest) {
         ASSERT_EQ(expect_l2s[i], result_l2_data[i]);
     }
 
-    int64_t sum_latencies = std::accumulate(latencies.begin(), latencies.end(), 0LL);
+    int64_t sum_latencies =
+        std::accumulate(latencies.begin(), latencies.end(), 0LL);
     int64_t mean = sum_latencies / latencies.size();
     std::sort(latencies.begin(), latencies.end());
     std::cout << "Median latency: " << mean << "ns" << std::endl;
-    std::cout << "P90 latency: " << latencies[static_cast<int>(latencies.size() * 0.9)]<< "ns" << std::endl;
-    std::cout << "P99 latency: " << latencies[static_cast<int>(latencies.size() * 0.99)]<< "ns" << std::endl;
-    std::cout << "P99.9 latency: " << latencies[static_cast<int>(latencies.size() * 0.999)]<< "ns" << std::endl;
+    std::cout << "P90 latency: "
+              << latencies[static_cast<int>(latencies.size() * 0.9)] << "ns"
+              << std::endl;
+    std::cout << "P99 latency: "
+              << latencies[static_cast<int>(latencies.size() * 0.99)] << "ns"
+              << std::endl;
+    std::cout << "P99.9 latency: "
+              << latencies[static_cast<int>(latencies.size() * 0.999)] << "ns"
+              << std::endl;
     std::cout << "Max latencies" << std::endl;
     for (int i = latencies.size() - 10; i < latencies.size(); ++i) {
         std::cout << latencies[i] << "ns" << std::endl;
     }
+    std::cout << "L2 results: " << result_l2_data.size() << std::endl;
+    std::cout << "Match results: " << result_match_orders.size() << std::endl;
     std::cout << "Sample count: " << latencies.size() << std::endl;
 }
