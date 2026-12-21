@@ -218,22 +218,14 @@ matching. Matching only happens during the mid-price shift phase, which is a sma
 The test maintains a parallel simulation (using std::multiset for bids/asks) that computes expected L2 updates and expected match results. After the run, it
 asserts exact equality on both outputs — so this is a correctness test and a perf test in one.
 #### Result
-┌─────────┬─────────────────┬──────────────────────────┬────────────────────────────┐
-│ Metric  │ main (baseline) │ memory-pool (no reserve) │ memory-pool (with reserve) │
-├─────────┼─────────────────┼──────────────────────────┼────────────────────────────┤
-│ Median  │ 356ns           │ 198ns                    │ 147ns                      │
-├─────────┼─────────────────┼──────────────────────────┼────────────────────────────┤
-│ P90     │ 459ns           │ 250ns                    │ 250ns                      │
-├─────────┼─────────────────┼──────────────────────────┼────────────────────────────┤
-│ P99     │ 1,583ns         │ 917ns                    │ 791ns                      │
-├─────────┼─────────────────┼──────────────────────────┼────────────────────────────┤
-│ P99.9   │ 8,334ns         │ 7,125ns                  │ 2,333ns                    │
-├─────────┼─────────────────┼──────────────────────────┼────────────────────────────┤
-│ Max     │ n/a             │ 42ms                     │ 22ms                       │
-├─────────┼─────────────────┼──────────────────────────┼────────────────────────────┤
-│ Runtime │ 35.1s           │ 36.6s                    │ 28.3s                      │
-├─────────┼─────────────────┼──────────────────────────┼────────────────────────────┤
-│ Samples │ 35.3M*          │ 66.4M                    │ 66.4M                      │
-└─────────┴─────────────────┴──────────────────────────┴────────────────────────────┘
+| Metric       | main (baseline) | memory-pool (no reserve) | memory-pool (with reserve) |
+  |--------------|----------------:|-------------------------:|---------------------------:|
+  | Median       |           356ns |                    198ns |                      147ns |
+  | P90          |           459ns |                    250ns |                      250ns |
+  | P99          |         1,583ns |                    917ns |                      791ns |
+  | P99.9        |         8,334ns |                  7,125ns |                    2,333ns |
+  | Max          |             n/a |                    42ms  |                      22ms  |
+  | Runtime      |           35.1s |                   36.6s  |                     28.3s  |
+  | Samples      |          35.3M* |                   66.4M  |                     66.4M  |
 
 ## MatchedOrderPublisher implementation
