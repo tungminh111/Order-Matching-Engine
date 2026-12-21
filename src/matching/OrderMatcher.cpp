@@ -3,6 +3,7 @@
 #include <functional>
 #include <iostream>
 #include <limits>
+#include <optional>
 #include <stdexcept>
 
 #include "matching/L2Data.hpp"
@@ -15,8 +16,8 @@ InstrumentOrderMatcher::InstrumentOrderMatcher(
     : l2_data_buffer_(l2_data_buffer),
       matched_order_buffer_(matched_order_buffer),
       metrics_recorder_(metrics_recorder) {
-    order_map_.reserve(1 << 21);
-}
+          order_map_.reserve(1 << 21);
+      }
 
 int64_t InstrumentOrderMatcher::PriceLevel::matchOrder(Order& new_order) {
     uint64_t total_matched_qty = 0;
@@ -68,8 +69,6 @@ bool InstrumentOrderMatcher::PriceLevel::isEmpty() {
 }
 
 void InstrumentOrderMatcher::handleOrder(Order new_order) {
-    auto timer = metrics_recorder_->newTimer();
-
     if (new_order.action_ == OrderAction::Create) {
         addOrder(new_order);
     } else if (new_order.action_ == OrderAction::Cancel) {
@@ -98,6 +97,9 @@ void InstrumentOrderMatcher::handleOrder(Order new_order) {
 }
 
 void InstrumentOrderMatcher::addOrder(Order new_order) {
+    auto timer = (metrics_recorder_ != nullptr)
+                     ? std::optional(metrics_recorder_->newTimer())
+                     : std::nullopt;
     if (order_map_.contains(new_order.order_id_))
         throw std::runtime_error("adding duplicate order is not allowed");
     if (new_order.type_ == OrderType::Market) {
@@ -157,12 +159,14 @@ void InstrumentOrderMatcher::addOrder(Order new_order) {
         }
     }
 
-    if (new_order.quantity_ != 0 && new_order.type_ == OrderType::Limit) {
-        l2_data_buffer_->write(
-            L2Data{.instrument_id_ = new_order.instrument_id_,
-                   .price_level_ = new_order.price_,
-                   .quantity_ = static_cast<int64_t>(new_order.quantity_),
-                   .side_ = new_order.side_});
+    {
+        if (new_order.quantity_ != 0 && new_order.type_ == OrderType::Limit) {
+            l2_data_buffer_->write(
+                L2Data{.instrument_id_ = new_order.instrument_id_,
+                       .price_level_ = new_order.price_,
+                       .quantity_ = static_cast<int64_t>(new_order.quantity_),
+                       .side_ = new_order.side_});
+        }
     }
 }
 
@@ -237,3 +241,10 @@ OrderMatcher::OrderMatcher(
       metrics_recorder_(metrics_recorder) {}
 
 void OrderMatcher::stop() { stopped = true; }
+
+void OrderMatcher::setMetricsRecorder(
+    std::shared_ptr<MetricsRecorder> metrics_recorder) {
+    metrics_recorder_ = metrics_recorder;
+    for (auto& [k, v] : instrument_matcher_)
+        v->metrics_recorder_ = metrics_recorder;
+}

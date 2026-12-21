@@ -539,14 +539,14 @@ TEST(OrderMatcherTest, PerformanceTest) {
     std::thread metrics_consumer_thread(metrics_consumer);
 
     OrderMatcher order_matcher(input_order_buffer, l2_buffer,
-                               match_order_buffer, metrics_recorder);
+                               match_order_buffer, nullptr);
     std::thread order_matcher_thread(&OrderMatcher::start, &order_matcher);
     std::map<uint64_t, Order> order_map;
 
     // PROCESS
 
     for (int i = 0; i < iteration; ++i) {
-        //uint64_t mid_price = i * 2000;
+        if (result_match_orders.size() > 10000) order_matcher.setMetricsRecorder(metrics_recorder);
         uint64_t mid_price = randInt<uint64_t, 1000000, 9000000>();
         std::vector<Order> orders;
 
@@ -728,5 +728,9 @@ TEST(OrderMatcherTest, PerformanceTest) {
     std::cout << "P90 latency: " << latencies[static_cast<int>(latencies.size() * 0.9)]<< "ns" << std::endl;
     std::cout << "P99 latency: " << latencies[static_cast<int>(latencies.size() * 0.99)]<< "ns" << std::endl;
     std::cout << "P99.9 latency: " << latencies[static_cast<int>(latencies.size() * 0.999)]<< "ns" << std::endl;
+    std::cout << "Max latencies" << std::endl;
+    for (int i = latencies.size() - 10; i < latencies.size(); ++i) {
+        std::cout << latencies[i] << "ns" << std::endl;
+    }
     std::cout << "Sample count: " << latencies.size() << std::endl;
 }

@@ -63,6 +63,8 @@ class InstrumentOrderMatcher {
 
     InstrumentOrderMatcher() = delete;
 
+    std::shared_ptr<MetricsRecorder> metrics_recorder_;
+
    private:
     void addOrder(Order new_order);
     void removeOrder(int order_id);
@@ -88,7 +90,6 @@ class InstrumentOrderMatcher {
 
     std::shared_ptr<DefaultSPSC<L2Data>> l2_data_buffer_;
     std::shared_ptr<DefaultSPSC<MatchedOrder>> matched_order_buffer_;
-    std::shared_ptr<MetricsRecorder> metrics_recorder_;
 
     InstrumentOrderMatcher(const InstrumentOrderMatcher&) = delete;
     InstrumentOrderMatcher& operator=(const InstrumentOrderMatcher&) = delete;
@@ -106,6 +107,8 @@ class OrderMatcher {
 
     void start();
     void stop();
+
+    void setMetricsRecorder(std::shared_ptr<MetricsRecorder> metrics_recorder);
 
    private:
     std::shared_ptr<DefaultSPSC<Order>> order_buffer_;
