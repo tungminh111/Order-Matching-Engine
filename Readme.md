@@ -127,8 +127,6 @@ These point to 4 big bottlenecks
 - std::vector allocation
 - std::map allocation
 - std::list allocation (only 2%, mostly due to the test design not too many orders in the same price level)
-
-There 
 ### Second version (std::map + std::list, with memory pool)
 #### Self-written pool implementation
 We will skip unoredered_map first in this version, because unoredered_map requires allocator that can provide multiple nodes. In this version we will try to resolve the other 3 bottlenecks
