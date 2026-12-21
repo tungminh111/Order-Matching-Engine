@@ -30,12 +30,12 @@ Limit order needs to be matched ordered by price, and the order it arrives the s
 To avoid any steps to be bottlenecked by others, split the stream consumer, engine, and publishers to different.
 ```mermaid
 flowchart TD
-    Input -- tcp packet --> TCP stream consumer 
-    TCP stream consumer -- Order SPSC --> Matcher engine
-    Matcher engine -- L2 Data SPSC --> L2DataPublisher
-    L2DataPublisher -- UDP multicast --> Output
-    Matcher engine -- MatchedOrder SPSC --> MatchedOrderPublisher
-    MatchedOrderPublisher -- UDP multicast --> Output
+      Input -- tcp packet --> TCPStreamConsumer[TCP stream consumer]
+      TCPStreamConsumer -- Order SPSC --> MatcherEngine[Matcher engine]
+      MatcherEngine -- L2 Data SPSC --> L2DataPublisher
+      L2DataPublisher -- UDP multicast --> Output
+      MatcherEngine -- MatchedOrder SPSC --> MatchedOrderPublisher
+      MatchedOrderPublisher -- UDP multicast --> Output
 ```
 
 Each of threads needs to use a while (true) loop to check if there are available data to proceed, to ensure no thread sleep + context switch overhead happen
