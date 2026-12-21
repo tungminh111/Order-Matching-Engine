@@ -1,0 +1,820 @@
+Analysis of sampling engine_tests (pid 95602) every 1 millisecond
+Process:         engine_tests [95602]
+Path:            /Users/USER/Desktop/*/engine_tests
+Load Address:    0x10207c000
+Identifier:      engine_tests
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  zsh [93467]
+Target Type:     live task
+
+Date/Time:       2026-12-21 10:51:39.786 +0800
+Launch Time:     2026-12-21 10:51:39.728 +0800
+OS Version:      macOS 26.4.1 (25E253)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         7.6G
+Physical footprint (peak):  7.6G
+Idle exit:                  untracked
+----
+
+Call graph:
+    3797 Thread_44541599   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 3797 start  (in dyld) + 6992  [0x18b4efda4]
+    +   3797 main  (in engine_tests) + 68  [0x102088d14]  gtest_main.cc:64
+    +     3797 testing::UnitTest::Run()  (in engine_tests) + 120  [0x1020b625c]  gtest.cc:5594
+    +       3797 testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*)  (in engine_tests) + 112  [0x1020b6300]  gtest.cc:2700
+    +         3797 testing::internal::UnitTestImpl::RunAllTests()  (in engine_tests) + 1748  [0x1020b6b6c]  gtest.cc:6054
+    +           3797 testing::TestSuite::Run()  (in engine_tests) + 848  [0x1020a59d4]  gtest.cc:3063
+    +             3797 testing::TestInfo::Run()  (in engine_tests) + 368  [0x1020a4a48]  gtest.cc:2885
+    +               3797 testing::Test::Run()  (in engine_tests) + 220  [0x1020a35d8]  gtest.cc:2739
+    +                 3797 testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*)  (in engine_tests) + 112  [0x1020a36f8]  gtest.cc:2700
+    +                   1000 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 5632,5644,...  [0x102081660,0x10208166c,...]  OrderMatcherTest.cpp:695
+    +                   498 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 4180  [0x1020810b4]  OrderMatcherTest.cpp:671
+    +                   ! 406 std::__tree<std::pair<unsigned long long, std::pair<long long, Order>>, std::greater<void>>::__emplace_multi[abi:nqe230107]<unsigned long long&, std::pair<unsigned long long, Order>>(unsigned long long&, std::pair<unsigned long long, Order>&&)  (in engine_tests) + 100  [0x102083964]  __tree:2056
+    +                   ! : 225 std::__tree<std::pair<unsigned long long, std::pair<long long, Order>>, std::greater<void>>::__find_leaf_high[abi:nqe230107](std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::pair<unsigned long long, std::pair<long long, Order>> const&)  (in engine_tests) + 48,216,...  [0x102083a00,0x102083aa8,...]  __tree:1884
+    +                   ! : 127 std::__tree<std::pair<unsigned long long, std::pair<long long, Order>>, std::greater<void>>::__find_leaf_high[abi:nqe230107](std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::pair<unsigned long long, std::pair<long long, Order>> const&)  (in engine_tests) + 36  [0x1020839f4]  __tree:1892
+    +                   ! : 41 std::__tree<std::pair<unsigned long long, std::pair<long long, Order>>, std::greater<void>>::__find_leaf_high[abi:nqe230107](std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::pair<unsigned long long, std::pair<long long, Order>> const&)  (in engine_tests) + 220,232  [0x102083aac,0x102083ab8]  __tree:1885
+    +                   ! : 12 std::__tree<std::pair<unsigned long long, std::pair<long long, Order>>, std::greater<void>>::__find_leaf_high[abi:nqe230107](std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::pair<unsigned long long, std::pair<long long, Order>> const&)  (in engine_tests) + 44,248,...  [0x1020839fc,0x102083ac8,...]  __tree:0
+    +                   ! : 1 std::__tree<std::pair<unsigned long long, std::pair<long long, Order>>, std::greater<void>>::__find_leaf_high[abi:nqe230107](std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::pair<unsigned long long, std::pair<long long, Order>> const&)  (in engine_tests) + 0  [0x1020839d0]  __tree:1881
+    +                   ! 54 std::__tree<std::pair<unsigned long long, std::pair<long long, Order>>, std::greater<void>>::__emplace_multi[abi:nqe230107]<unsigned long long&, std::pair<unsigned long long, Order>>(unsigned long long&, std::pair<unsigned long long, Order>&&)  (in engine_tests) + 44  [0x10208392c]  __tree:2054
+    +                   ! : 42 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 80  [0x18b8628b8]
+    +                   ! : | 35 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 168  [0x18b6bc3b8]
+    +                   ! : | + 19 _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib) + 120  [0x18b6cf5d0]
+    +                   ! : | + 7 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,80  [0x18b6c8144,0x18b6c8124]
+    +                   ! : | + 6 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 40,32,...  [0x18b6c88e8,0x18b6c88e0,...]
+    +                   ! : | + 2 _xzm_memalign  (in libsystem_malloc.dylib) + 16,32  [0x18b6c8a90,0x18b6c8aa0]
+    +                   ! : | + 1 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 172  [0x18b6bc3bc]
+    +                   ! : | 6 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 32,0,...  [0x18b6bc330,0x18b6bc310,...]
+    +                   ! : | 1 DYLD-STUB$$malloc_type_aligned_alloc  (in libc++abi.dylib) + 8  [0x18b862bf8]
+    +                   ! : 11 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 64,0  [0x18b8628a8,0x18b862868]
+    +                   ! : 1 new(unsigned long, std::align_val_t)  (in engine_tests) + 0  [0x1020c8820]
+    +                   ! 27 std::__tree<std::pair<unsigned long long, std::pair<long long, Order>>, std::greater<void>>::__emplace_multi[abi:nqe230107]<unsigned long long&, std::pair<unsigned long long, Order>>(unsigned long long&, std::pair<unsigned long long, Order>&&)  (in engine_tests) + 144  [0x102083990]  __tree:2057
+    +                   ! : 13 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 352,360,...  [0x102083894,0x10208389c,...]  __tree:316
+    +                   ! : 4 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 64,68  [0x102083774,0x102083778]  __tree:321
+    +                   ! : 3 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 160  [0x1020837d4]  __tree:308
+    +                   ! : 3 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 200,272  [0x1020837fc,0x102083844]  __tree:310
+    +                   ! : 2 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 8  [0x10208373c]  __tree:296
+    +                   ! : 1 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 40  [0x10208375c]  __tree:297
+    +                   ! : 1 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 100  [0x102083798]  __tree:300
+    +                   ! 6 std::__tree<std::pair<unsigned long long, std::pair<long long, Order>>, std::greater<void>>::__emplace_multi[abi:nqe230107]<unsigned long long&, std::pair<unsigned long long, Order>>(unsigned long long&, std::pair<unsigned long long, Order>&&)  (in engine_tests) + 112,132  [0x102083970,0x102083984]  __tree:2057
+    +                   ! 4 std::__tree<std::pair<unsigned long long, std::pair<long long, Order>>, std::greater<void>>::__emplace_multi[abi:nqe230107]<unsigned long long&, std::pair<unsigned long long, Order>>(unsigned long long&, std::pair<unsigned long long, Order>&&)  (in engine_tests) + 40,32  [0x102083928,0x102083920]  __tree:2054
+    +                   ! 1 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 104  [0x18b8628d0]
+    +                   477 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 4900  [0x102081384]  OrderMatcherTest.cpp:682
+    +                   ! 313 std::__tree<std::pair<unsigned long long, std::pair<unsigned long long, Order>>>::__find_leaf_high[abi:nqe230107](std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::pair<unsigned long long, std::pair<unsigned long long, Order>> const&)  (in engine_tests) + 48,64,...  [0x102083b04,0x102083b14,...]  __tree:1884
+    +                   ! 118 std::__tree<std::pair<unsigned long long, std::pair<unsigned long long, Order>>>::__find_leaf_high[abi:nqe230107](std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::pair<unsigned long long, std::pair<unsigned long long, Order>> const&)  (in engine_tests) + 36  [0x102083af8]  __tree:1892
+    +                   ! 31 std::__tree<std::pair<unsigned long long, std::pair<unsigned long long, Order>>>::__find_leaf_high[abi:nqe230107](std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::pair<unsigned long long, std::pair<unsigned long long, Order>> const&)  (in engine_tests) + 220,232  [0x102083bb0,0x102083bbc]  __tree:1885
+    +                   ! 15 std::__tree<std::pair<unsigned long long, std::pair<unsigned long long, Order>>>::__find_leaf_high[abi:nqe230107](std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::pair<unsigned long long, std::pair<unsigned long long, Order>> const&)  (in engine_tests) + 44,244,...  [0x102083b00,0x102083bc8,...]  __tree:0
+    +                   287 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 5672  [0x102081688]  OrderMatcherTest.cpp:695
+    +                   ! 258 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 80  [0x18b8628b8]
+    +                   ! : 213 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 168  [0x18b6bc3b8]
+    +                   ! : | 133 _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib) + 120  [0x18b6cf5d0]
+    +                   ! : | 28 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 40,32,...  [0x18b6c88e8,0x18b6c88e0,...]
+    +                   ! : | 27 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,164,...  [0x18b6c8144,0x18b6c8178,...]
+    +                   ! : | 16 _xzm_memalign  (in libsystem_malloc.dylib) + 40,28,...  [0x18b6c8aa8,0x18b6c8a9c,...]
+    +                   ! : | 6 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 168,172  [0x18b6bc3b8,0x18b6bc3bc]
+    +                   ! : | 3 _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib) + 116  [0x18b6cf5cc]
+    +                   ! : |   3 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1308  [0x18b6d0430]
+    +                   ! : |     3 xzm_segment_group_alloc_chunk  (in libsystem_malloc.dylib) + 504  [0x18b6b15c4]
+    +                   ! : |       3 _xzm_segment_group_find_and_allocate_chunk  (in libsystem_malloc.dylib) + 208,316,...  [0x18b6b1ac0,0x18b6b1b2c,...]
+    +                   ! : 30 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 48,20,...  [0x18b6bc340,0x18b6bc324,...]
+    +                   ! : 13 DYLD-STUB$$malloc_type_aligned_alloc  (in libc++abi.dylib) + 8  [0x18b862bf8]
+    +                   ! : 2 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 80  [0x18b8628b8]
+    +                   ! :   2 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 156  [0x18b6bc3ac]
+    +                   ! 15 new(unsigned long, std::align_val_t)  (in engine_tests) + 4,0  [0x1020c8824,0x1020c8820]
+    +                   ! 14 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 76,64,...  [0x18b8628b4,0x18b8628a8,...]
+    +                   148 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 1548  [0x10208066c]  OrderMatcherTest.cpp:562
+    +                   ! 63 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 436,428  [0x10208353c,0x102083534]  __tree:433
+    +                   ! 46 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 452,444  [0x10208354c,0x102083544]  __tree:434
+    +                   ! 14 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 460  [0x102083554]  __tree:435
+    +                   ! 13 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 312,304,...  [0x1020834c0,0x1020834b8,...]  __tree:424
+    +                   ! 4 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 288  [0x1020834a8]  __tree:422
+    +                   ! 2 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 464  [0x102083558]  __tree:436
+    +                   ! 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 636  [0x102083604]  __tree:0
+    +                   ! 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 32  [0x1020833a8]  __tree:359
+    +                   ! 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 204  [0x102083454]  __tree:410
+    +                   ! 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 264  [0x102083490]  __tree:419
+    +                   ! 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 284  [0x1020834a4]  __tree:421
+    +                   ! 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 476  [0x102083564]  __tree:438
+    +                   141 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 4712  [0x1020812c8]  OrderMatcherTest.cpp:679
+    +                   ! 67 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 332  [0x10207ff70]  OrderMatcherTest.cpp:489
+    +                   ! : 26 std::vector<Order>::emplace_back[abi:nqe230107]<Order>(Order&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 124  [0x10207db48]  vector.h:1086
+    +                   ! : | 26 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 80  [0x18b8628b8]
+    +                   ! : |   18 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 168  [0x18b6bc3b8]
+    +                   ! : |   + 9 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 40,140,...  [0x18b6c88e8,0x18b6c894c,...]
+    +                   ! : |   + 4 _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib) + 120  [0x18b6cf5d0]
+    +                   ! : |   + 3 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,196,...  [0x18b6c8144,0x18b6c8198,...]
+    +                   ! : |   + 1 _xzm_memalign  (in libsystem_malloc.dylib) + 36  [0x18b6c8aa4]
+    +                   ! : |   + 1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 488  [0x18b6ce0bc]
+    +                   ! : |   6 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 84,0,...  [0x18b6bc364,0x18b6bc310,...]
+    +                   ! : |   2 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 80  [0x18b8628b8]
+    +                   ! : |     2 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 156  [0x18b6bc3ac]
+    +                   ! : 25 std::vector<Order>::emplace_back[abi:nqe230107]<Order>(Order&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 200  [0x10207db94]  vector.h:1086
+    +                   ! : | 12 _xzm_free  (in libsystem_malloc.dylib) + 592,48,...  [0x18b6c92bc,0x18b6c909c,...]
+    +                   ! : | 6 _free  (in libsystem_malloc.dylib) + 64,12,...  [0x18b6d8c8c,0x18b6d8c58,...]
+    +                   ! : | 2 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18b862bd8]
+    +                   ! : | 2 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18b6c91cc]
+    +                   ! : | + 2 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 8  [0x18b6e07f4]
+    +                   ! : | 2 delete(void*, unsigned long, std::align_val_t)  (in engine_tests) + 4  [0x1020c87f4]
+    +                   ! : | 1 _xzm_free  (in libsystem_malloc.dylib) + 1048  [0x18b6c9484]
+    +                   ! : |   1 mach_absolute_time  (in libsystem_kernel.dylib) + 112  [0x18b868110]
+    +                   ! : 12 std::vector<Order>::emplace_back[abi:nqe230107]<Order>(Order&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 32,84,...  [0x10207daec,0x10207db20,...]  vector.h:1086
+    +                   ! : 2 _xzm_free  (in libsystem_malloc.dylib) + 1560  [0x18b6c9684]
+    +                   ! : 2 std::vector<Order>::emplace_back[abi:nqe230107]<Order>(Order&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 172  [0x10207db78]  vector.h:1086
+    +                   ! :   2 _platform_memmove  (in libsystem_platform.dylib) + 180,428  [0x18b8b5474,0x18b8b556c]
+    +                   ! 17 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 444  [0x10207ffe0]  OrderMatcherTest.cpp:492
+    +                   ! : 9 _xzm_free  (in libsystem_malloc.dylib) + 1048  [0x18b6c9484]
+    +                   ! : | 9 mach_absolute_time  (in libsystem_kernel.dylib) + 108,112  [0x18b86810c,0x18b868110]
+    +                   ! : 4 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18b6c91cc]
+    +                   ! : | 4 _platform_memset  (in libsystem_platform.dylib) + 140  [0x18b8b517c]
+    +                   ! : 3 _free  (in libsystem_malloc.dylib) + 20,36,...  [0x18b6d8c60,0x18b6d8c70,...]
+    +                   ! : 1 _xzm_free  (in libsystem_malloc.dylib) + 1096  [0x18b6c94b4]
+    +                   ! 12 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 388  [0x10207ffa8]  OrderMatcherTest.cpp:491
+    +                   ! : 9 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 80  [0x18b8628b8]
+    +                   ! : | 6 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 168  [0x18b6bc3b8]
+    +                   ! : | + 4 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 264,420,...  [0x18b6cdfdc,0x18b6ce078,...]
+    +                   ! : | + 2 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 24,112  [0x18b6c80ec,0x18b6c8144]
+    +                   ! : | 3 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 84,24  [0x18b6bc364,0x18b6bc328]
+    +                   ! : 2 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 64,80  [0x18b8628a8,0x18b8628b8]
+    +                   ! : 1 new(unsigned long, std::align_val_t)  (in engine_tests) + 4  [0x1020c8824]
+    +                   ! 7 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 172  [0x10207fed0]  OrderMatcherTest.cpp:488
+    +                   ! : 4 rand  (in libsystem_c.dylib) + 92,88  [0x18b74a424,0x18b74a420]
+    +                   ! : 3 DYLD-STUB$$rand  (in engine_tests) + 4  [0x1020c8ba8]
+    +                   ! 6 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 156  [0x10207fec0]  OrderMatcherTest.cpp:488
+    +                   ! : 3 DYLD-STUB$$rand  (in engine_tests) + 4  [0x1020c8ba8]
+    +                   ! : 3 rand  (in libsystem_c.dylib) + 92,84  [0x18b74a424,0x18b74a41c]
+    +                   ! 5 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 164  [0x10207fec8]  OrderMatcherTest.cpp:488
+    +                   ! : 4 rand  (in libsystem_c.dylib) + 92  [0x18b74a424]
+    +                   ! : 1 DYLD-STUB$$rand  (in engine_tests) + 0  [0x1020c8ba4]
+    +                   ! 5 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 268,324  [0x10207ff30,0x10207ff68]  OrderMatcherTest.cpp:489
+    +                   ! 4 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 320  [0x10207ff64]  OrderMatcherTest.cpp:487
+    +                   ! 4 std::vector<Order>::emplace_back[abi:nqe230107]<Order>(Order&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 228  [0x10207dbb0]  vector.h:1086
+    +                   ! 3 _xzm_free  (in libsystem_malloc.dylib) + 1552,1556,...  [0x18b6c967c,0x18b6c9680,...]
+    +                   ! 3 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 152  [0x10207febc]  OrderMatcherTest.cpp:488
+    +                   ! 3 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 412  [0x10207ffc0]  OrderMatcherTest.cpp:491
+    +                   ! : 3 _platform_memmove  (in libsystem_platform.dylib) + 180,200  [0x18b8b5474,0x18b8b5488]
+    +                   ! 1 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 68  [0x10207fe68]  OrderMatcherTest.cpp:484
+    +                   ! : 1 rand  (in libsystem_c.dylib) + 92  [0x18b74a424]
+    +                   ! 1 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 76  [0x10207fe70]  OrderMatcherTest.cpp:484
+    +                   ! : 1 DYLD-STUB$$rand  (in engine_tests) + 4  [0x1020c8ba8]
+    +                   ! 1 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 112  [0x10207fe94]  OrderMatcherTest.cpp:484
+    +                   ! 1 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 424  [0x10207ffcc]  OrderMatcherTest.cpp:492
+    +                   ! 1 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 340  [0x10207ff78]  vector.h:0
+    +                   134 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 3912,3924,...  [0x102080fa8,0x102080fb4,...]  OrderMatcherTest.cpp:662
+    +                   132 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 3260  [0x102080d1c]  OrderMatcherTest.cpp:628
+    +                   ! 132 _platform_memmove  (in libsystem_platform.dylib) + 96,88  [0x18b8b5420,0x18b8b5418]
+    +                   124 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 4572  [0x10208123c]  OrderMatcherTest.cpp:672
+    +                   ! 124 _platform_memmove  (in libsystem_platform.dylib) + 96,88  [0x18b8b5420,0x18b8b5418]
+    +                   107 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 4080  [0x102081050]  OrderMatcherTest.cpp:668
+    +                   ! 58 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 332  [0x10207ff70]  OrderMatcherTest.cpp:489
+    +                   ! : 29 std::vector<Order>::emplace_back[abi:nqe230107]<Order>(Order&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 124  [0x10207db48]  vector.h:1086
+    +                   ! : | 27 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 80  [0x18b8628b8]
+    +                   ! : | + 25 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 168  [0x18b6bc3b8]
+    +                   ! : | + ! 8 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,0,...  [0x18b6c8144,0x18b6c80d4,...]
+    +                   ! : | + ! 5 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 40,140,...  [0x18b6c88e8,0x18b6c894c,...]
+    +                   ! : | + ! 4 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 24,260,...  [0x18b6cdeec,0x18b6cdfd8,...]
+    +                   ! : | + ! 4 _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib) + 120  [0x18b6cf5d0]
+    +                   ! : | + ! 1 _xzm_memalign  (in libsystem_malloc.dylib) + 32  [0x18b6c8aa0]
+    +                   ! : | + ! 1 _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib) + 84  [0x18b6cf5ac]
+    +                   ! : | + ! : 1 _xzm_xzone_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 28  [0x18b6cfb34]
+    +                   ! : | + ! 1 _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib) + 116  [0x18b6cf5cc]
+    +                   ! : | + ! : 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 860  [0x18b6d0270]
+    +                   ! : | + ! :   1 xzm_chunk_mark_used  (in libsystem_malloc.dylib) + 188  [0x18b6b0ecc]
+    +                   ! : | + ! :     1 _xzm_reclaim_mark_used  (in libsystem_malloc.dylib) + 124  [0x18b6b0f7c]
+    +                   ! : | + ! :       1 _xzm_reclaim_mark_used_locked  (in libsystem_malloc.dylib) + 60  [0x18b6b3a50]
+    +                   ! : | + ! :         1 mach_vm_reclaim_try_cancel  (in libsystem_kernel.dylib) + 260  [0x18b87b2c8]
+    +                   ! : | + ! :           1 mach_absolute_time  (in libsystem_kernel.dylib) + 108  [0x18b86810c]
+    +                   ! : | + ! 1 xzm_malloc_zone_malloc_type_memalign  (in libsystem_malloc.dylib) + 0  [0x18b6d4130]
+    +                   ! : | + 1 DYLD-STUB$$malloc_type_aligned_alloc  (in libc++abi.dylib) + 8  [0x18b862bf8]
+    +                   ! : | + 1 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 32  [0x18b6bc330]
+    +                   ! : | 1 new(unsigned long, std::align_val_t)  (in engine_tests) + 4  [0x1020c8824]
+    +                   ! : | 1 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 64  [0x18b8628a8]
+    +                   ! : 17 std::vector<Order>::emplace_back[abi:nqe230107]<Order>(Order&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 200  [0x10207db94]  vector.h:1086
+    +                   ! : | 10 _xzm_free  (in libsystem_malloc.dylib) + 28,304,...  [0x18b6c9088,0x18b6c919c,...]
+    +                   ! : | 4 _free  (in libsystem_malloc.dylib) + 0,44,...  [0x18b6d8c4c,0x18b6d8c78,...]
+    +                   ! : | 2 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18b6c91cc]
+    +                   ! : | + 1 __bzero  (in libsystem_platform.dylib) + 0  [0x18b8b5090]
+    +                   ! : | + 1 _platform_memset  (in libsystem_platform.dylib) + 140  [0x18b8b517c]
+    +                   ! : | 1 delete(void*, std::align_val_t)  (in libc++abi.dylib) + 8  [0x18b862ab8]
+    +                   ! : 7 std::vector<Order>::emplace_back[abi:nqe230107]<Order>(Order&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 84,32,...  [0x10207db20,0x10207daec,...]  vector.h:1086
+    +                   ! : 4 std::vector<Order>::emplace_back[abi:nqe230107]<Order>(Order&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 172  [0x10207db78]  vector.h:1086
+    +                   ! : | 2 DYLD-STUB$$memcpy  (in engine_tests) + 0,4  [0x1020c8a9c,0x1020c8aa0]
+    +                   ! : | 2 _platform_memmove  (in libsystem_platform.dylib) + 0,180  [0x18b8b53c0,0x18b8b5474]
+    +                   ! : 1 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 104  [0x18b8628d0]
+    +                   ! 9 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 444  [0x10207ffe0]  OrderMatcherTest.cpp:492
+    +                   ! : 6 _xzm_free  (in libsystem_malloc.dylib) + 1048  [0x18b6c9484]
+    +                   ! : | 6 mach_absolute_time  (in libsystem_kernel.dylib) + 108,112  [0x18b86810c,0x18b868110]
+    +                   ! : 1 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18b862bd8]
+    +                   ! : 1 _xzm_free  (in libsystem_malloc.dylib) + 996  [0x18b6c9450]
+    +                   ! : 1 delete(void*, std::align_val_t)  (in libc++abi.dylib) + 8  [0x18b862ab8]
+    +                   ! 5 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 156  [0x10207fec0]  OrderMatcherTest.cpp:488
+    +                   ! : 5 rand  (in libsystem_c.dylib) + 60,92  [0x18b74a404,0x18b74a424]
+    +                   ! 5 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 164  [0x10207fec8]  OrderMatcherTest.cpp:488
+    +                   ! : 4 rand  (in libsystem_c.dylib) + 92,0,...  [0x18b74a424,0x18b74a3c8,...]
+    +                   ! : 1 DYLD-STUB$$rand  (in engine_tests) + 4  [0x1020c8ba8]
+    +                   ! 5 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 172  [0x10207fed0]  OrderMatcherTest.cpp:488
+    +                   ! : 3 rand  (in libsystem_c.dylib) + 92  [0x18b74a424]
+    +                   ! : 2 DYLD-STUB$$rand  (in engine_tests) + 4  [0x1020c8ba8]
+    +                   ! 5 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 268,256,...  [0x10207ff30,0x10207ff24,...]  OrderMatcherTest.cpp:489
+    +                   ! 5 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 388  [0x10207ffa8]  OrderMatcherTest.cpp:491
+    +                   ! : 5 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 80  [0x18b8628b8]
+    +                   ! :   4 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 168  [0x18b6bc3b8]
+    +                   ! :   | 2 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,188  [0x18b6c8144,0x18b6c8190]
+    +                   ! :   | 1 _xzm_memalign  (in libsystem_malloc.dylib) + 16  [0x18b6c8a90]
+    +                   ! :   | 1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 140  [0x18b6c894c]
+    +                   ! :   1 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 60  [0x18b6bc34c]
+    +                   ! 4 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 156,152,...  [0x10207fec0,0x10207febc,...]  OrderMatcherTest.cpp:488
+    +                   ! 4 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 412,376  [0x10207ffc0,0x10207ff9c]  OrderMatcherTest.cpp:491
+    +                   ! 3 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 412  [0x10207ffc0]  OrderMatcherTest.cpp:491
+    +                   ! : 3 _platform_memmove  (in libsystem_platform.dylib) + 180,36  [0x18b8b5474,0x18b8b53e4]
+    +                   ! 2 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 68  [0x10207fe68]  OrderMatcherTest.cpp:484
+    +                   ! : 1 DYLD-STUB$$rand  (in engine_tests) + 0  [0x1020c8ba4]
+    +                   ! : 1 rand  (in libsystem_c.dylib) + 0  [0x18b74a3c8]
+    +                   ! 1 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 76  [0x10207fe70]  OrderMatcherTest.cpp:484
+    +                   ! : 1 DYLD-STUB$$rand  (in engine_tests) + 4  [0x1020c8ba8]
+    +                   ! 1 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 84  [0x10207fe78]  OrderMatcherTest.cpp:484
+    +                   !   1 DYLD-STUB$$rand  (in engine_tests) + 4  [0x1020c8ba8]
+    +                   107 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 5460  [0x1020815b4]  OrderMatcherTest.cpp:695
+    +                   ! 41 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 140  [0x1020837c0]  __tree:328
+    +                   ! 26 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 76  [0x102083780]  __tree:323
+    +                   ! 13 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 36,40  [0x102083758,0x10208375c]  __tree:297
+    +                   ! 7 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 52,48  [0x102083768,0x102083764]  __tree:299
+    +                   ! 7 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 64,68  [0x102083774,0x102083778]  __tree:321
+    +                   ! 7 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 404,424,...  [0x1020838c8,0x1020838dc,...]  __tree:336
+    +                   ! 3 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 24,152  [0x10208374c,0x1020837cc]  __tree:0
+    +                   ! 3 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 8  [0x10208373c]  __tree:296
+    +                   78 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 5576,5568,...  [0x102081628,0x102081620,...]  OrderMatcherTest.cpp:694
+    +                   74 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 4816  [0x102081330]  OrderMatcherTest.cpp:682
+    +                   ! 72 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 80  [0x18b8628b8]
+    +                   ! : 65 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 168  [0x18b6bc3b8]
+    +                   ! : | 46 _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib) + 120  [0x18b6cf5d0]
+    +                   ! : | 9 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 24,40,...  [0x18b6c88d8,0x18b6c88e8,...]
+    +                   ! : | 6 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,136,...  [0x18b6c8144,0x18b6c815c,...]
+    +                   ! : | 3 _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib) + 116  [0x18b6cf5cc]
+    +                   ! : | + 2 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1308  [0x18b6d0430]
+    +                   ! : | + ! 2 xzm_segment_group_alloc_chunk  (in libsystem_malloc.dylib) + 504  [0x18b6b15c4]
+    +                   ! : | + !   1 _xzm_segment_group_find_and_allocate_chunk  (in libsystem_malloc.dylib) + 788  [0x18b6b1d04]
+    +                   ! : | + !   : 1 _xzm_segment_group_segment_span_free  (in libsystem_malloc.dylib) + 216  [0x18b6b445c]
+    +                   ! : | + !   1 _xzm_segment_group_find_and_allocate_chunk  (in libsystem_malloc.dylib) + 544  [0x18b6b1c10]
+    +                   ! : | + 1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1904  [0x18b6d0684]
+    +                   ! : | +   1 _xzm_chunk_list_push  (in libsystem_malloc.dylib) + 68  [0x18b6d0820]
+    +                   ! : | 1 _xzm_memalign  (in libsystem_malloc.dylib) + 16  [0x18b6c8a90]
+    +                   ! : 5 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 32,84,...  [0x18b6bc330,0x18b6bc364,...]
+    +                   ! : 1 DYLD-STUB$$malloc_type_aligned_alloc  (in libc++abi.dylib) + 8  [0x18b862bf8]
+    +                   ! : 1 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 80  [0x18b8628b8]
+    +                   ! :   1 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 156  [0x18b6bc3ac]
+    +                   ! 1 new(unsigned long, std::align_val_t)  (in engine_tests) + 4  [0x1020c8824]
+    +                   ! 1 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 80  [0x18b8628b8]
+    +                   39 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 5344  [0x102081540]  OrderMatcherTest.cpp:683
+    +                   ! 39 _platform_memmove  (in libsystem_platform.dylib) + 96,88  [0x18b8b5420,0x18b8b5418]
+    +                   36 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 3952  [0x102080fd0]  OrderMatcherTest.cpp:662
+    +                   ! 31 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 80  [0x18b8628b8]
+    +                   ! : 18 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 168  [0x18b6bc3b8]
+    +                   ! : | 7 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,0,...  [0x18b6c8144,0x18b6c80d4,...]
+    +                   ! : | 5 _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib) + 120  [0x18b6cf5d0]
+    +                   ! : | 4 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 40,32  [0x18b6c88e8,0x18b6c88e0]
+    +                   ! : | 1 _xzm_memalign  (in libsystem_malloc.dylib) + 16  [0x18b6c8a90]
+    +                   ! : | 1 _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib) + 116  [0x18b6cf5cc]
+    +                   ! : |   1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 860  [0x18b6d0270]
+    +                   ! : |     1 xzm_chunk_mark_used  (in libsystem_malloc.dylib) + 188  [0x18b6b0ecc]
+    +                   ! : |       1 _xzm_reclaim_mark_used  (in libsystem_malloc.dylib) + 124  [0x18b6b0f7c]
+    +                   ! : |         1 _xzm_reclaim_mark_used_locked  (in libsystem_malloc.dylib) + 60  [0x18b6b3a50]
+    +                   ! : |           1 mach_vm_reclaim_try_cancel  (in libsystem_kernel.dylib) + 244  [0x18b87b2b8]
+    +                   ! : 10 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 108,20,...  [0x18b6bc37c,0x18b6bc324,...]
+    +                   ! : 2 DYLD-STUB$$malloc_type_aligned_alloc  (in libc++abi.dylib) + 8  [0x18b862bf8]
+    +                   ! : 1 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 80  [0x18b8628b8]
+    +                   ! :   1 malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 156  [0x18b6bc3ac]
+    +                   ! 4 new(unsigned long, std::align_val_t)  (in engine_tests) + 4  [0x1020c8824]
+    +                   ! 1 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 64  [0x18b8628a8]
+    +                   35 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 1564  [0x10208067c]  OrderMatcherTest.cpp:562
+    +                   ! 19 _xzm_free  (in libsystem_malloc.dylib) + 28,996,...  [0x18b6c9088,0x18b6c9450,...]
+    +                   ! 5 _free  (in libsystem_malloc.dylib) + 44,0,...  [0x18b6d8c78,0x18b6d8c4c,...]
+    +                   ! 4 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18b6c91cc]
+    +                   ! : 2 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 8  [0x18b6e07f4]
+    +                   ! : 1 __bzero  (in libsystem_platform.dylib) + 0  [0x18b8b5090]
+    +                   ! : 1 _platform_memset  (in libsystem_platform.dylib) + 140  [0x18b8b517c]
+    +                   ! 4 _xzm_xzone_madvise_batch  (in libsystem_malloc.dylib) + 456  [0x18b6d1030]
+    +                   ! : 4 xzm_reclaim_mark_free_locked  (in libsystem_malloc.dylib) + 232  [0x18b6b09c0]
+    +                   ! :   4 mach_vm_reclaim_ring_resize  (in libsystem_kernel.dylib) + 88  [0x18b87af94]
+    +                   ! :     4 mach_vm_deferred_reclamation_buffer_resize  (in libsystem_kernel.dylib) + 140  [0x18b8904ac]
+    +                   ! :       4 mach_msg2_internal  (in libsystem_kernel.dylib) + 76  [0x18b87a574]
+    +                   ! :         4 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x18b867c34]
+    +                   ! 2 delete(void*, std::align_val_t)  (in libc++abi.dylib) + 8  [0x18b862ab8]
+    +                   ! 1 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18b862bd8]
+    +                   35 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 4944  [0x1020813b0]  OrderMatcherTest.cpp:682
+    +                   ! 8 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 332,312,...  [0x102083880,0x10208386c,...]  __tree:316
+    +                   ! 8 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 68,64  [0x102083778,0x102083774]  __tree:321
+    +                   ! 5 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 76  [0x102083780]  __tree:323
+    +                   ! 3 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 140  [0x1020837c0]  __tree:328
+    +                   ! 2 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 24  [0x10208374c]  __tree:0
+    +                   ! 2 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 412,424  [0x1020838d0,0x1020838dc]  __tree:336
+    +                   ! 1 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 8  [0x10208373c]  __tree:296
+    +                   ! 1 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 40  [0x10208375c]  __tree:297
+    +                   ! 1 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 52  [0x102083768]  __tree:299
+    +                   ! 1 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 100  [0x102083798]  __tree:300
+    +                   ! 1 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 300  [0x102083860]  __tree:313
+    +                   ! 1 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 288  [0x102083854]  __tree:314
+    +                   ! 1 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 304  [0x102083864]  __tree:315
+    +                   23 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 2180  [0x1020808e4]  OrderMatcherTest.cpp:580
+    +                   ! 23 _platform_memmove  (in libsystem_platform.dylib) + 88,96  [0x18b8b5418,0x18b8b5420]
+    +                   23 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 2628  [0x102080aa4]  OrderMatcherTest.cpp:610
+    +                   ! 13 _xzm_free  (in libsystem_malloc.dylib) + 28,592,...  [0x18b6c9088,0x18b6c92bc,...]
+    +                   ! 4 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18b6c91cc]
+    +                   ! : 2 __bzero  (in libsystem_platform.dylib) + 0  [0x18b8b5090]
+    +                   ! : 2 _platform_memset  (in libsystem_platform.dylib) + 160  [0x18b8b5190]
+    +                   ! 1 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18b862bd8]
+    +                   ! 1 _free  (in libsystem_malloc.dylib) + 0  [0x18b6d8c4c]
+    +                   ! 1 _xzm_chunk_batch_list_push  (in libsystem_malloc.dylib) + 44  [0x18b6d0b68]
+    +                   ! 1 _xzm_chunk_list_slot_push  (in libsystem_malloc.dylib) + 136  [0x18b6d1998]
+    +                   ! 1 _xzm_xzone_madvise_batch  (in libsystem_malloc.dylib) + 456  [0x18b6d1030]
+    +                   ! : 1 xzm_reclaim_mark_free_locked  (in libsystem_malloc.dylib) + 116  [0x18b6b094c]
+    +                   ! :   1 mach_vm_reclaim_try_enter  (in libsystem_kernel.dylib) + 296  [0x18b87b14c]
+    +                   ! :     1 mach_absolute_time  (in libsystem_kernel.dylib) + 108  [0x18b86810c]
+    +                   ! 1 delete(void*, unsigned long, std::align_val_t)  (in engine_tests) + 4  [0x1020c87f4]
+    +                   21 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 1764  [0x102080744]  OrderMatcherTest.cpp:580
+    +                   21 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 2612  [0x102080a94]  OrderMatcherTest.cpp:610
+    +                   ! 8 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 436,428  [0x10208353c,0x102083534]  __tree:433
+    +                   ! 4 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 444,452  [0x102083544,0x10208354c]  __tree:434
+    +                   ! 2 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 204  [0x102083454]  __tree:410
+    +                   ! 2 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 288  [0x1020834a8]  __tree:422
+    +                   ! 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 272  [0x102083498]  __tree:0
+    +                   ! 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 32  [0x1020833a8]  __tree:359
+    +                   ! 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 96  [0x1020833e8]  __tree:367
+    +                   ! 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 196  [0x10208344c]  __tree:397
+    +                   ! 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 284  [0x1020834a4]  __tree:421
+    +                   19 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 4204,4224,...  [0x1020810cc,0x1020810e0,...]  OrderMatcherTest.cpp:672
+    +                   19 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 4980,4964  [0x1020813d4,0x1020813c4]  OrderMatcherTest.cpp:683
+    +                   18 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 5164  [0x10208148c]  OrderMatcherTest.cpp:681
+    +                   ! 18 _platform_memmove  (in libsystem_platform.dylib) + 88,96  [0x18b8b5418,0x18b8b5420]
+    +                   17 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 5424  [0x102081590]  OrderMatcherTest.cpp:688
+    +                   ! 9 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18b6c91cc]
+    +                   ! : 8 _platform_memset  (in libsystem_platform.dylib) + 160,132,...  [0x18b8b5190,0x18b8b5174,...]
+    +                   ! : 1 __bzero  (in libsystem_platform.dylib) + 24  [0x18b8b50a8]
+    +                   ! 4 _xzm_free  (in libsystem_malloc.dylib) + 1048  [0x18b6c9484]
+    +                   ! : 4 mach_absolute_time  (in libsystem_kernel.dylib) + 108,28  [0x18b86810c,0x18b8680bc]
+    +                   ! 2 _xzm_free  (in libsystem_malloc.dylib) + 172,352  [0x18b6c9118,0x18b6c91cc]
+    +                   ! 1 _free  (in libsystem_malloc.dylib) + 64  [0x18b6d8c8c]
+    +                   ! 1 delete(void*, unsigned long, std::align_val_t)  (in engine_tests) + 0  [0x1020c87f0]
+    +                   16 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 4392  [0x102081188]  OrderMatcherTest.cpp:670
+    +                   ! 16 _platform_memmove  (in libsystem_platform.dylib) + 88  [0x18b8b5418]
+    +                   16 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 4648  [0x102081288]  OrderMatcherTest.cpp:677
+    +                   ! 7 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18b6c91cc]
+    +                   ! : 7 _platform_memset  (in libsystem_platform.dylib) + 160,140  [0x18b8b5190,0x18b8b517c]
+    +                   ! 4 _xzm_free  (in libsystem_malloc.dylib) + 40,172,...  [0x18b6c9094,0x18b6c9118,...]
+    +                   ! 3 _xzm_free  (in libsystem_malloc.dylib) + 1048  [0x18b6c9484]
+    +                   ! : 2 mach_absolute_time  (in libsystem_kernel.dylib) + 108,112  [0x18b86810c,0x18b868110]
+    +                   ! : 1 DYLD-STUB$$mach_absolute_time  (in libsystem_malloc.dylib) + 8  [0x18b6e0b14]
+    +                   ! 1 _free  (in libsystem_malloc.dylib) + 36  [0x18b6d8c70]
+    +                   ! 1 delete(void*, std::align_val_t)  (in libc++abi.dylib) + 8  [0x18b862ab8]
+    +                   15 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 2028  [0x10208084c]  OrderMatcherTest.cpp:594
+    +                   ! 15 std::vector<L2Data>::emplace_back[abi:nqe230107]<L2Data>(L2Data&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 172  [0x102082a50]  vector.h:1086
+    +                   !   15 _platform_memmove  (in libsystem_platform.dylib) + 96,88  [0x18b8b5420,0x18b8b5418]
+    +                   14 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 3740  [0x102080efc]  OrderMatcherTest.cpp:662
+    +                   ! 5 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 76  [0x102083780]  __tree:323
+    +                   ! 4 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 140  [0x1020837c0]  __tree:328
+    +                   ! 1 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 152  [0x1020837cc]  __tree:0
+    +                   ! 1 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 0  [0x102083734]  __tree:296
+    +                   ! 1 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 40  [0x10208375c]  __tree:297
+    +                   ! 1 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 64  [0x102083774]  __tree:321
+    +                   ! 1 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 424  [0x1020838dc]  __tree:336
+    +                   14 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 4112,4092,...  [0x102081070,0x10208105c,...]  OrderMatcherTest.cpp:670
+    +                   12 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 2820,3216  [0x102080b64,0x102080cf0]  OrderMatcherTest.cpp:628
+    +                   9 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 4744,4724,...  [0x1020812e8,0x1020812d4,...]  OrderMatcherTest.cpp:681
+    +                   8 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 3856,3860,...  [0x102080f70,0x102080f74,...]  OrderMatcherTest.cpp:661
+    +                   7 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 1840,2896,...  [0x102080790,0x102080bb0,...]  OrderMatcherTest.cpp:0
+    +                   6 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 4164,4160,...  [0x1020810a4,0x1020810a0,...]  OrderMatcherTest.cpp:671
+    +                   6 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 5520  [0x1020815f0]  OrderMatcherTest.cpp:692
+    +                   6 operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 108,104  [0x18b8628d4,0x18b8628d0]
+    +                   5 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 1468,1504,...  [0x10208061c,0x102080640,...]  OrderMatcherTest.cpp:562
+    +                   5 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 4932,4796,...  [0x1020813a4,0x10208131c,...]  OrderMatcherTest.cpp:682
+    +                   4 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 1656,1632,...  [0x1020806d8,0x1020806c0,...]  OrderMatcherTest.cpp:566
+    +                   4 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 2640  [0x102080ab0]  OrderMatcherTest.cpp:612
+    +                   4 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 5016  [0x1020813f8]  OrderMatcherTest.cpp:680
+    +                   4 std::__tree<std::pair<unsigned long long, std::pair<long long, Order>>, std::greater<void>>::__emplace_multi[abi:nqe230107]<unsigned long long&, std::pair<unsigned long long, Order>>(unsigned long long&, std::pair<unsigned long long, Order>&&)  (in engine_tests) + 168  [0x1020839a8]  __tree:2059
+    +                   3 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 2712  [0x102080af8]  OrderMatcherTest.cpp:614
+    +                   3 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 2952,2984,...  [0x102080be8,0x102080c08,...]  OrderMatcherTest.cpp:637
+    +                   3 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 3080  [0x102080c68]  OrderMatcherTest.cpp:641
+    +                   2 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 1580  [0x10208068c]  OrderMatcherTest.cpp:564
+    +                   2 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 1804,1832  [0x10208076c,0x102080788]  OrderMatcherTest.cpp:584
+    +                   2 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 2444  [0x1020809ec]  OrderMatcherTest.cpp:590
+    +                   ! 2 std::vector<Order>::emplace_back[abi:nqe230107]<Order>(Order&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 172  [0x10207db78]  vector.h:1086
+    +                   !   2 _platform_memmove  (in libsystem_platform.dylib) + 88  [0x18b8b5418]
+    +                   2 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 2500,2504  [0x102080a24,0x102080a28]  OrderMatcherTest.cpp:608
+    +                   2 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 2600  [0x102080a88]  OrderMatcherTest.cpp:610
+    +                   2 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 3492  [0x102080e04]  OrderMatcherTest.cpp:637
+    +                   ! 2 std::vector<Order>::emplace_back[abi:nqe230107]<Order>(Order&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 172  [0x10207db78]  vector.h:1086
+    +                   !   2 _platform_memmove  (in libsystem_platform.dylib) + 88  [0x18b8b5418]
+    +                   2 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 4240  [0x1020810f0]  OrderMatcherTest.cpp:669
+    +                   2 _xzm_free  (in libsystem_malloc.dylib) + 1560  [0x18b6c9684]
+    +                   1 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 2008  [0x102080838]  OrderMatcherTest.cpp:594
+    +                   1 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 2764  [0x102080b2c]  OrderMatcherTest.cpp:627
+    +                   1 OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests) + 2856  [0x102080b88]  OrderMatcherTest.cpp:632
+    +                   1 randomOrder(OrderSide, unsigned long long)  (in engine_tests) + 492  [0x102080010]  OrderMatcherTest.cpp:492
+    3797 Thread_44541603
+    + 3797 thread_start  (in libsystem_pthread.dylib) + 8  [0x18b8a6c1c]
+    +   3797 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x18b8abc58]
+    +     3438 std::__thread_proxy[abi:nqe230107]<std::tuple<std::unique_ptr<std::__thread_struct>, OrderMatcherTest_PerformanceTest_Test::TestBody()::$_0>>(void*)  (in engine_tests) + 172,340,...  [0x102084738,0x1020847e0,...]  thread.h:178
+    +     192 std::__thread_proxy[abi:nqe230107]<std::tuple<std::unique_ptr<std::__thread_struct>, OrderMatcherTest_PerformanceTest_Test::TestBody()::$_0>>(void*)  (in engine_tests) + 500  [0x102084880]  thread.h:178
+    +     ! 191 std::vector<L2Data>::emplace_back[abi:nqe230107]<L2Data>(L2Data&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 172  [0x102082a50]  vector.h:1086
+    +     ! : 191 _platform_memmove  (in libsystem_platform.dylib) + 96,88  [0x18b8b5420,0x18b8b5418]
+    +     ! 1 std::vector<L2Data>::emplace_back[abi:nqe230107]<L2Data>(L2Data&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 140  [0x102082a30]  vector.h:1086
+    +     167 std::__thread_proxy[abi:nqe230107]<std::tuple<std::unique_ptr<std::__thread_struct>, OrderMatcherTest_PerformanceTest_Test::TestBody()::$_0>>(void*)  (in engine_tests) + 516  [0x102084890]  thread.h:178
+    +       167 std::vector<MatchedOrder>::emplace_back[abi:nqe230107]<MatchedOrder>(MatchedOrder&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 172  [0x102082b58]  vector.h:1086
+    +         167 _platform_memmove  (in libsystem_platform.dylib) + 96,88  [0x18b8b5420,0x18b8b5418]
+    3797 Thread_44541604
+    + 3797 thread_start  (in libsystem_pthread.dylib) + 8  [0x18b8a6c1c]
+    +   3797 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x18b8abc58]
+    +     3752 std::__thread_proxy[abi:nqe230107]<std::tuple<std::unique_ptr<std::__thread_struct>, OrderMatcherTest_PerformanceTest_Test::TestBody()::$_1>>(void*)  (in engine_tests) + 124,68,...  [0x102084a4c,0x102084a14,...]  thread.h:178
+    +     45 std::__thread_proxy[abi:nqe230107]<std::tuple<std::unique_ptr<std::__thread_struct>, OrderMatcherTest_PerformanceTest_Test::TestBody()::$_1>>(void*)  (in engine_tests) + 232  [0x102084ab8]  thread.h:178
+    +       44 std::vector<long long>::emplace_back[abi:nqe230107]<long long>(long long&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 156  [0x102084c54]  vector.h:1086
+    +       : 44 _platform_memmove  (in libsystem_platform.dylib) + 96,88  [0x18b8b5420,0x18b8b5418]
+    +       1 std::vector<long long>::emplace_back[abi:nqe230107]<long long>(long long&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 120  [0x102084c30]  vector.h:1086
+    +         1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18b8627e8]
+    +           1 _xzm_thread_cache_create_and_malloc  (in libsystem_malloc.dylib) + 92  [0x18b6cf488]
+    3797 Thread_44541605
+      3797 thread_start  (in libsystem_pthread.dylib) + 8  [0x18b8a6c1c]
+        3797 _pthread_start  (in libsystem_pthread.dylib) + 136  [0x18b8abc58]
+          3797 std::__thread_proxy[abi:nqe230107]<std::tuple<std::unique_ptr<std::__thread_struct>, void (OrderMatcher::*)(), OrderMatcher*>>(void*)  (in engine_tests) + 72  [0x1020840c8]  thread.h:178
+            2062 OrderMatcher::start()  (in engine_tests) + 92  [0x1020873a8]  OrderMatcher.cpp:228
+            ! 2046 InstrumentOrderMatcher::handleOrder(Order)  (in engine_tests) + 656  [0x10208640c]  OrderMatcher.cpp:0
+            ! : 305 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 72  [0x1020864b4]  OrderMatcher.cpp:101
+            ! : | 300 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x18b7c06f0]
+            ! : | + 289 clock_gettime  (in libsystem_c.dylib) + 60  [0x18b748d60]
+            ! : | + ! 282 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x18b73b16c]
+            ! : | + ! : 282 mach_continuous_time  (in libsystem_kernel.dylib) + 96,100,...  [0x18b868084,0x18b868088,...]
+            ! : | + ! 5 clock_gettime_nsec_np  (in libsystem_c.dylib) + 12,28,...  [0x18b73afe8,0x18b73aff8,...]
+            ! : | + ! 2 clock_gettime_nsec_np  (in libsystem_c.dylib) + 240  [0x18b73b0cc]
+            ! : | + !   2 mach_timebase_info  (in libsystem_kernel.dylib) + 0,28  [0x18b867fcc,0x18b867fe8]
+            ! : | + 11 clock_gettime  (in libsystem_c.dylib) + 0,12,...  [0x18b748d24,0x18b748d30,...]
+            ! : | 5 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 8  [0x18b7c06dc]
+            ! : 273 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 1308,1228,...  [0x102086988,0x102086938,...]  OrderMatcher.cpp:157
+            ! : 237 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 1884  [0x102086bc8]  OrderMatcher.cpp:171
+            ! : | 232 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x18b7c06f0]
+            ! : | + 218 clock_gettime  (in libsystem_c.dylib) + 60  [0x18b748d60]
+            ! : | + ! 204 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x18b73b16c]
+            ! : | + ! : 204 mach_continuous_time  (in libsystem_kernel.dylib) + 96,100,...  [0x18b868084,0x18b868088,...]
+            ! : | + ! 9 clock_gettime_nsec_np  (in libsystem_c.dylib) + 228,356,...  [0x18b73b0c0,0x18b73b140,...]
+            ! : | + ! 3 clock_gettime_nsec_np  (in libsystem_c.dylib) + 240  [0x18b73b0cc]
+            ! : | + ! : 2 mach_timebase_info  (in libsystem_kernel.dylib) + 28,60  [0x18b867fe8,0x18b868008]
+            ! : | + ! : 1 DYLD-STUB$$mach_timebase_info  (in libsystem_c.dylib) + 8  [0x18b7b3a10]
+            ! : | + ! 2 mach_timebase_info  (in libsystem_kernel.dylib) + 80  [0x18b86801c]
+            ! : | + 12 clock_gettime  (in libsystem_c.dylib) + 32,112,...  [0x18b748d44,0x18b748d94,...]
+            ! : | + 2 DYLD-STUB$$clock_gettime  (in libc++.1.dylib) + 8  [0x18b820510]
+            ! : | 5 DYLD-STUB$$std::chrono::steady_clock::now()  (in engine_tests) + 4,0  [0x1020c8734,0x1020c8730]
+            ! : 211 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 664  [0x102086704]  OrderMatcher.cpp:117
+            ! : | 114 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 180  [0x102085f8c]  OrderMatcher.cpp:31
+            ! : | + 38 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests) + 232  [0x1020886cc]  __hash_table:1945
+            ! : | + ! 14 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18b6c91cc]
+            ! : | + ! : 11 _platform_memset  (in libsystem_platform.dylib) + 176,184,...  [0x18b8b51a0,0x18b8b51a8,...]
+            ! : | + ! : 2 DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib) + 8  [0x18b6e07f4]
+            ! : | + ! : 1 __bzero  (in libsystem_platform.dylib) + 12  [0x18b8b509c]
+            ! : | + ! 14 _xzm_free  (in libsystem_malloc.dylib) + 592,564,...  [0x18b6c92bc,0x18b6c92a0,...]
+            ! : | + ! 5 _free  (in libsystem_malloc.dylib) + 0,36,...  [0x18b6d8c4c,0x18b6d8c70,...]
+            ! : | + ! 1 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18b862bd8]
+            ! : | + ! 1 DYLD-STUB$$operator delete(void*)  (in libc++abi.dylib) + 8  [0x18b862a98]
+            ! : | + ! 1 _xzm_chunk_batch_list_push  (in libsystem_malloc.dylib) + 0  [0x18b6d0b3c]
+            ! : | + ! 1 operator delete(void*)  (in libc++abi.dylib) + 0  [0x18b84d4b4]
+            ! : | + ! 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests) + 108  [0x102088650]  __hash_table:0
+            ! : | + 35 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 180  [0x102085f8c]  OrderMatcher.cpp:31
+            ! : | + ! 34 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests) + 96,140  [0x102088644,0x102088670]  __hash_table:1942
+            ! : | + ! 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests) + 204  [0x1020886b0]  __hash_table:1945
+            ! : | + 25 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests) + 212  [0x1020886b8]  __hash_table:1945
+            ! : | + ! 5 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests) + 276,188  [0x1020887e8,0x102088790]  __hash_table:1985
+            ! : | + ! 5 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests) + 232  [0x1020887bc]  __hash_table:1990
+            ! : | + ! 4 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests) + 140,292,...  [0x102088760,0x1020887f8,...]  __hash_table:1980
+            ! : | + ! 3 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests) + 224,212  [0x1020886c4,0x1020886b8]  __hash_table:1945
+            ! : | + ! 2 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests) + 68,120  [0x102088718,0x10208874c]  __hash_table:1979
+            ! : | + ! 2 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests) + 176  [0x102088784]  __hash_table:1981
+            ! : | + ! 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests) + 16  [0x1020886e4]  __hash_table:1971
+            ! : | + ! 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests) + 56  [0x10208870c]  __hash_table:1974
+            ! : | + ! 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests) + 180  [0x102088788]  __hash_table:1984
+            ! : | + ! 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests) + 268  [0x1020887e0]  __hash_table:1993
+            ! : | + 11 InstrumentOrderMatcher::handleMatchedOrder(void*, MatchedOrder const&)  (in engine_tests) + 28,32,...  [0x1020872a4,0x1020872a8,...]  OrderMatcher.cpp:176
+            ! : | + 2 InstrumentOrderMatcher::handleMatchedOrder(void*, MatchedOrder const&)  (in engine_tests) + 92,104  [0x1020872e4,0x1020872f0]  OrderMatcher.cpp:177
+            ! : | + 2 _xzm_free  (in libsystem_malloc.dylib) + 1560  [0x18b6c9684]
+            ! : | + 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests) + 4  [0x1020885e8]  __hash_table:1942
+            ! : | 79 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 220  [0x102085fb4]  OrderMatcher.cpp:37
+            ! : | + 65 InstrumentOrderMatcher::handleMatchedOrder(void*, MatchedOrder const&)  (in engine_tests) + 64,32,...  [0x1020872c8,0x1020872a8,...]  OrderMatcher.cpp:176
+            ! : | + 9 InstrumentOrderMatcher::handleMatchedOrder(void*, MatchedOrder const&)  (in engine_tests) + 100  [0x1020872ec]  OrderMatcher.cpp:177
+            ! : | + 2 InstrumentOrderMatcher::handleMatchedOrder(void*, MatchedOrder const&)  (in engine_tests) + 0  [0x102087288]  OrderMatcher.cpp:174
+            ! : | + 1 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 220  [0x102085fb4]  OrderMatcher.cpp:37
+            ! : | + ! 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests) + 108  [0x102088650]  __hash_table:0
+            ! : | + 1 InstrumentOrderMatcher::handleMatchedOrder(void*, MatchedOrder const&)  (in engine_tests) + 116  [0x1020872fc]  OrderMatcher.cpp:178
+            ! : | + 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests) + 4  [0x1020885e8]  __hash_table:1942
+            ! : | 4 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 272  [0x102085fe8]  OrderMatcher.cpp:46
+            ! : | 3 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 100,104  [0x102085f3c,0x102085f40]  OrderMatcher.cpp:27
+            ! : | 3 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 148  [0x102085f6c]  OrderMatcher.cpp:34
+            ! : | 3 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 300  [0x102086004]  vector.h:0
+            ! : | 2 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 164,168  [0x102085f7c,0x102085f80]  OrderMatcher.cpp:31
+            ! : | 1 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 16  [0x102085ee8]  OrderMatcher.cpp:22
+            ! : | 1 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 128  [0x102085f58]  OrderMatcher.cpp:29
+            ! : | 1 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 208  [0x102085fa8]  OrderMatcher.cpp:37
+            ! : 158 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 2008,1996,...  [0x102086c44,0x102086c38,...]  OrderMatcher.cpp:164
+            ! : 148 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 416  [0x10208660c]  OrderMatcher.cpp:140
+            ! : | 82 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 180  [0x102085f8c]  OrderMatcher.cpp:31
+            ! : | + 46 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests) + 232  [0x1020886cc]  __hash_table:1945
+            ! : | + ! 24 _xzm_free  (in libsystem_malloc.dylib) + 592,260,...  [0x18b6c92bc,0x18b6c9170,...]
+            ! : | + ! 9 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18b6c91cc]
+            ! : | + ! : 9 _platform_memset  (in libsystem_platform.dylib) + 180,176,...  [0x18b8b51a4,0x18b8b51a0,...]
+            ! : | + ! 6 _free  (in libsystem_malloc.dylib) + 36,96,...  [0x18b6d8c70,0x18b6d8cac,...]
+            ! : | + ! 3 operator delete(void*, unsigned long)  (in libc++abi.dylib) + 0  [0x18b861340]
+            ! : | + ! 2 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests) + 108  [0x102088650]  __hash_table:0
+            ! : | + ! 1 DYLD-STUB$$free  (in libc++abi.dylib) + 8  [0x18b862bd8]
+            ! : | + ! 1 DYLD-STUB$$operator delete(void*, unsigned long)  (in engine_tests) + 4  [0x1020c87e8]
+            ! : | + 12 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests) + 212  [0x1020886b8]  __hash_table:1945
+            ! : | + ! 3 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests) + 56  [0x10208870c]  __hash_table:1974
+            ! : | + ! 3 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests) + 268,260  [0x1020887e0,0x1020887d8]  __hash_table:1993
+            ! : | + ! 2 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests) + 188  [0x102088790]  __hash_table:1985
+            ! : | + ! 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests) + 120  [0x10208874c]  __hash_table:1979
+            ! : | + ! 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests) + 224  [0x1020887b4]  __hash_table:1987
+            ! : | + ! 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests) + 232  [0x1020887bc]  __hash_table:1990
+            ! : | + ! 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests) + 240  [0x1020887c4]  __hash_table:1992
+            ! : | + 7 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 180  [0x102085f8c]  OrderMatcher.cpp:31
+            ! : | + ! 7 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests) + 96,140  [0x102088644,0x102088670]  __hash_table:1942
+            ! : | + 7 InstrumentOrderMatcher::handleMatchedOrder(void*, MatchedOrder const&)  (in engine_tests) + 28,44,...  [0x1020872a4,0x1020872b4,...]  OrderMatcher.cpp:176
+            ! : | + 4 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests) + 0  [0x1020885e4]  __hash_table:1942
+            ! : | + 3 InstrumentOrderMatcher::handleMatchedOrder(void*, MatchedOrder const&)  (in engine_tests) + 100,92  [0x1020872ec,0x1020872e4]  OrderMatcher.cpp:177
+            ! : | + 2 InstrumentOrderMatcher::handleMatchedOrder(void*, MatchedOrder const&)  (in engine_tests) + 0  [0x102087288]  OrderMatcher.cpp:174
+            ! : | + 1 _xzm_free  (in libsystem_malloc.dylib) + 1560  [0x18b6c9684]
+            ! : | 55 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 220  [0x102085fb4]  OrderMatcher.cpp:37
+            ! : | + 51 InstrumentOrderMatcher::handleMatchedOrder(void*, MatchedOrder const&)  (in engine_tests) + 64,28,...  [0x1020872c8,0x1020872a4,...]  OrderMatcher.cpp:176
+            ! : | + 3 InstrumentOrderMatcher::handleMatchedOrder(void*, MatchedOrder const&)  (in engine_tests) + 100,92  [0x1020872ec,0x1020872e4]  OrderMatcher.cpp:177
+            ! : | + 1 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 220  [0x102085fb4]  OrderMatcher.cpp:37
+            ! : | +   1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests) + 140  [0x102088670]  __hash_table:1942
+            ! : | 2 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 16,56  [0x102085ee8,0x102085f10]  OrderMatcher.cpp:22
+            ! : | 2 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 160,168  [0x102085f78,0x102085f80]  OrderMatcher.cpp:31
+            ! : | 2 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 232,272  [0x102085fc0,0x102085fe8]  OrderMatcher.cpp:46
+            ! : | 1 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 92  [0x102085f34]  OrderMatcher.cpp:25
+            ! : | 1 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 128  [0x102085f58]  OrderMatcher.cpp:29
+            ! : | 1 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 140  [0x102085f64]  OrderMatcher.cpp:32
+            ! : | 1 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 208  [0x102085fa8]  OrderMatcher.cpp:37
+            ! : | 1 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 300  [0x102086004]  vector.h:0
+            ! : 129 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 1700,1712,...  [0x102086b10,0x102086b1c,...]  OrderMatcher.cpp:134
+            ! : 115 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 92  [0x1020864c8]  OrderMatcher.cpp:100
+            ! : | 111 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x18b7c06f0]
+            ! : | + 101 clock_gettime  (in libsystem_c.dylib) + 60  [0x18b748d60]
+            ! : | + ! 95 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x18b73b16c]
+            ! : | + ! : 95 mach_continuous_time  (in libsystem_kernel.dylib) + 96,100,...  [0x18b868084,0x18b868088,...]
+            ! : | + ! 6 clock_gettime_nsec_np  (in libsystem_c.dylib) + 240  [0x18b73b0cc]
+            ! : | + !   3 DYLD-STUB$$mach_timebase_info  (in libsystem_c.dylib) + 8,0  [0x18b7b3a10,0x18b7b3a08]
+            ! : | + !   3 mach_timebase_info  (in libsystem_kernel.dylib) + 76  [0x18b868018]
+            ! : | + 10 clock_gettime  (in libsystem_c.dylib) + 112,0,...  [0x18b748d94,0x18b748d24,...]
+            ! : | 4 DYLD-STUB$$std::chrono::steady_clock::now()  (in engine_tests) + 0  [0x1020c8730]
+            ! : 58 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 1384  [0x1020869d4]  OrderMatcher.cpp:158
+            ! : | 39 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 120  [0x1020883ac]  __hash_table:812
+            ! : | + 38 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18b8627e8]
+            ! : | + ! 11 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,0,...  [0x18b6c8144,0x18b6c80d4,...]
+            ! : | + ! 9 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 40,172,...  [0x18b6c88e8,0x18b6c896c,...]
+            ! : | + ! 6 _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib) + 120  [0x18b6cf5d0]
+            ! : | + ! 6 malloc_type_malloc  (in libsystem_malloc.dylib) + 44,84,...  [0x18b6bc010,0x18b6bc038,...]
+            ! : | + ! 3 DYLD-STUB$$malloc_type_malloc  (in libc++abi.dylib) + 8,4  [0x18b862c18,0x18b862c14]
+            ! : | + ! 3 _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib) + 116  [0x18b6cf5cc]
+            ! : | + !   3 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 1308  [0x18b6d0430]
+            ! : | + !     3 xzm_segment_group_alloc_chunk  (in libsystem_malloc.dylib) + 504  [0x18b6b15c4]
+            ! : | + !       3 _xzm_segment_group_find_and_allocate_chunk  (in libsystem_malloc.dylib) + 528  [0x18b6b1c00]
+            ! : | + !         3 _xzm_segment_group_span_mark_smaller  (in libsystem_malloc.dylib) + 196  [0x18b6b30ec]
+            ! : | + !           3 _os_unfair_lock_lock_slow  (in libsystem_platform.dylib) + 172  [0x18b8b3420]
+            ! : | + !             3 __ulock_wait2  (in libsystem_kernel.dylib) + 8  [0x18b875c98]
+            ! : | + 1 operator new(unsigned long)  (in libc++abi.dylib) + 36  [0x18b8627d8]
+            ! : | 5 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 360  [0x10208849c]  __hash_table:814
+            ! : | + 2 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__do_rehash[abi:nqe230107]<true>(unsigned long)  (in engine_tests) + 224  [0x1020882e0]  __hash_table:1764
+            ! : | + 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__do_rehash[abi:nqe230107]<true>(unsigned long)  (in engine_tests) + 108  [0x10208826c]  __hash_table:1754
+            ! : | + ! 1 __bzero  (in libsystem_platform.dylib) + 68  [0x18b8b50d4]
+            ! : | + 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__do_rehash[abi:nqe230107]<true>(unsigned long)  (in engine_tests) + 236  [0x1020882ec]  __hash_table:1765
+            ! : | + 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__do_rehash[abi:nqe230107]<true>(unsigned long)  (in engine_tests) + 296  [0x102088328]  __hash_table:1770
+            ! : | 3 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 252,268,...  [0x102088430,0x102088440,...]  __hash_table:804
+            ! : | 3 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 612,652  [0x102088598,0x1020885c0]  __hash_table:828
+            ! : | 1 operator new(unsigned long)  (in libc++abi.dylib) + 76  [0x18b862800]
+            ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 104  [0x10208839c]  __hash_table:0
+            ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 0  [0x102088334]  __hash_table:792
+            ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 40  [0x10208835c]  __hash_table:794
+            ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 96  [0x102088394]  __hash_table:800
+            ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 604  [0x102088590]  __hash_table:827
+            ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 536  [0x10208854c]  __hash_table:831
+            ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 560  [0x102088564]  __hash_table:840
+            ! : 50 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 572,560,...  [0x1020866a8,0x10208669c,...]  OrderMatcher.cpp:154
+            ! : 45 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 824,820,...  [0x1020867a4,0x1020867a0,...]  OrderMatcher.cpp:131
+            ! : 36 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 1856  [0x102086bac]  OrderMatcher.cpp:135
+            ! : | 27 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 120  [0x1020883ac]  __hash_table:812
+            ! : | + 27 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18b8627e8]
+            ! : | +   10 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 40,24,...  [0x18b6c88e8,0x18b6c88d8,...]
+            ! : | +   9 <deduplicated_symbol>  (in libsystem_malloc.dylib) + 112,212,...  [0x18b6c8144,0x18b6c81a8,...]
+            ! : | +   6 malloc_type_malloc  (in libsystem_malloc.dylib) + 16,72,...  [0x18b6bbff4,0x18b6bc02c,...]
+            ! : | +   1 DYLD-STUB$$malloc_type_malloc  (in libc++abi.dylib) + 8  [0x18b862c18]
+            ! : | +   1 _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib) + 120  [0x18b6cf5d0]
+            ! : | 2 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 40  [0x10208835c]  __hash_table:794
+            ! : | 2 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 48,52  [0x102088364,0x102088368]  __hash_table:799
+            ! : | 2 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 120  [0x1020883ac]  __hash_table:812
+            ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 300  [0x102088460]  __hash_table:804
+            ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 516  [0x102088538]  __hash_table:820
+            ! : | 1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 536  [0x10208854c]  __hash_table:831
+            ! : 32 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 276,184,...  [0x102086580,0x102086524,...]  OrderMatcher.cpp:103
+            ! : 28 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 1024  [0x10208686c]  OrderMatcher.cpp:155
+            ! : | 26 std::__tree<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__map_value_compare<unsigned long long, std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>>, BufferAllocator<std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>, BufferMemoryPool<128ul, 1073741824ul>>>::__construct_node[abi:nqe230107]<unsigned long long&, InstrumentOrderMatcher::PriceLevel>(unsigned long long&, InstrumentOrderMatcher::PriceLevel&&)  (in engine_tests) + 44  [0x102087e68]  __tree:2045
+            ! : | 2 std::__tree<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__map_value_compare<unsigned long long, std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>>, BufferAllocator<std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>, BufferMemoryPool<128ul, 1073741824ul>>>::__construct_node[abi:nqe230107]<unsigned long long&, InstrumentOrderMatcher::PriceLevel>(unsigned long long&, InstrumentOrderMatcher::PriceLevel&&)  (in engine_tests) + 28  [0x102087e58]  __tree:2044
+            ! : 25 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 1456,1428,...  [0x102086a1c,0x102086a00,...]  OrderMatcher.cpp:132
+            ! : 24 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 984,968,...  [0x102086844,0x102086834,...]  OrderMatcher.cpp:155
+            ! : 23 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 136,60,...  [0x1020864f4,0x1020864a8,...]  OrderMatcher.cpp:100
+            ! : 23 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 516  [0x102086670]  OrderMatcher.cpp:149
+            ! : | 19 std::__tree<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__map_value_compare<unsigned long long, std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>, std::greater<void>>, BufferAllocator<std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>, BufferMemoryPool<128ul, 1073741824ul>>>::erase[abi:nqe230107](std::__tree_const_iterator<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__tree_node<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, void*>*, long>)  (in engine_tests) + 124  [0x102087d54]  __tree:2204
+            ! : | + 5 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 436,428  [0x10208353c,0x102083534]  __tree:433
+            ! : | + 4 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 0  [0x102083388]  __tree:357
+            ! : | + 4 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 452,444  [0x10208354c,0x102083544]  __tree:434
+            ! : | + 2 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 204  [0x102083454]  __tree:410
+            ! : | + 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 272  [0x102083498]  __tree:0
+            ! : | + 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 288  [0x1020834a8]  __tree:422
+            ! : | + 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 460  [0x102083554]  __tree:435
+            ! : | + 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 464  [0x102083558]  __tree:436
+            ! : | 4 std::__tree<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__map_value_compare<unsigned long long, std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>, std::greater<void>>, BufferAllocator<std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>, BufferMemoryPool<128ul, 1073741824ul>>>::erase[abi:nqe230107](std::__tree_const_iterator<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__tree_node<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, void*>*, long>)  (in engine_tests) + 44,60,...  [0x102087d04,0x102087d14,...]  __tree:2204
+            ! : 19 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 2040,2052  [0x102086c64,0x102086c70]  optional:0
+            ! : 16 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 764  [0x102086768]  OrderMatcher.cpp:126
+            ! : | 10 std::__tree<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__map_value_compare<unsigned long long, std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>>, BufferAllocator<std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>, BufferMemoryPool<128ul, 1073741824ul>>>::erase[abi:nqe230107](std::__tree_const_iterator<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__tree_node<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, void*>*, long>)  (in engine_tests) + 124  [0x102087aa0]  __tree:2204
+            ! : | + 3 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 288  [0x1020834a8]  __tree:422
+            ! : | + 3 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 428,436  [0x102083534,0x10208353c]  __tree:433
+            ! : | + 2 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 204  [0x102083454]  __tree:410
+            ! : | + 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 268  [0x102083494]  __tree:419
+            ! : | + 1 std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 444  [0x102083544]  __tree:434
+            ! : | 3 std::__tree<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__map_value_compare<unsigned long long, std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>>, BufferAllocator<std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>, BufferMemoryPool<128ul, 1073741824ul>>>::erase[abi:nqe230107](std::__tree_const_iterator<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__tree_node<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, void*>*, long>)  (in engine_tests) + 264,276,...  [0x102087b2c,0x102087b38,...]  __tree:2207
+            ! : | 2 std::__tree<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__map_value_compare<unsigned long long, std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>>, BufferAllocator<std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>, BufferMemoryPool<128ul, 1073741824ul>>>::erase[abi:nqe230107](std::__tree_const_iterator<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__tree_node<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, void*>*, long>)  (in engine_tests) + 36,44  [0x102087a48,0x102087a50]  __tree:2204
+            ! : | 1 std::__tree<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__map_value_compare<unsigned long long, std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>>, BufferAllocator<std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>, BufferMemoryPool<128ul, 1073741824ul>>>::erase[abi:nqe230107](std::__tree_const_iterator<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__tree_node<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, void*>*, long>)  (in engine_tests) + 124  [0x102087aa0]  __tree:2206
+            ! : 14 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 1920,2032,...  [0x102086bec,0x102086c5c,...]  OrderMatcher.cpp:171
+            ! : 11 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 720  [0x10208673c]  OrderMatcher.cpp:119
+            ! : 9 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 1064  [0x102086894]  OrderMatcher.cpp:155
+            ! : | 3 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 360,344  [0x10208389c,0x10208388c]  __tree:316
+            ! : | 3 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 68,64  [0x102083778,0x102083774]  __tree:321
+            ! : | 2 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 140  [0x1020837c0]  __tree:328
+            ! : | 1 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 24  [0x10208374c]  __tree:0
+            ! : 8 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 472,444  [0x102086644,0x102086628]  OrderMatcher.cpp:142
+            ! : 5 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 1864,1856  [0x102086bb4,0x102086bac]  OrderMatcher.cpp:163
+            ! : 5 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 996,1000,...  [0x102086850,0x102086854,...]  __tree:0
+            ! : 5 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests) + 576,572  [0x102088574,0x102088570]  __hash_table:840
+            ! : 4 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 240,248  [0x10208655c,0x102086564]  OrderMatcher.cpp:105
+            ! : 3 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 616  [0x1020866d4]  OrderMatcher.cpp:115
+            ! : 3 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 1496  [0x102086a44]  OrderMatcher.cpp:132
+            ! : | 3 std::__tree<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__map_value_compare<unsigned long long, std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>, std::greater<void>>, BufferAllocator<std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>, BufferMemoryPool<128ul, 1073741824ul>>>::__construct_node[abi:nqe230107]<unsigned long long&, InstrumentOrderMatcher::PriceLevel>(unsigned long long&, InstrumentOrderMatcher::PriceLevel&&)  (in engine_tests) + 44,64  [0x102087bb4,0x102087bc8]  __tree:2045
+            ! : 3 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 52,56  [0x1020864a0,0x1020864a4]  OrderMatcher.cpp:99
+            ! : 2 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 652  [0x1020866f8]  OrderMatcher.cpp:117
+            ! : 2 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 704  [0x10208672c]  OrderMatcher.cpp:122
+            ! : 2 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 1536  [0x102086a6c]  OrderMatcher.cpp:132
+            ! : | 2 std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 352,360  [0x102083894,0x10208389c]  __tree:316
+            ! : 2 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 368,376  [0x1020865dc,0x1020865e4]  OrderMatcher.cpp:138
+            ! : 2 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 508  [0x102086668]  OrderMatcher.cpp:149
+            ! : 2 std::__tree<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__map_value_compare<unsigned long long, std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>>, BufferAllocator<std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>, BufferMemoryPool<128ul, 1073741824ul>>>::erase[abi:nqe230107](std::__tree_const_iterator<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__tree_node<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, void*>*, long>)  (in engine_tests) + 320  [0x102087b64]  __tree:2209
+            ! : 1 InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests) + 348  [0x102086034]  OrderMatcher.cpp:53
+            ! : 1 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 1832  [0x102086b94]  OrderMatcher.cpp:0
+            ! : 1 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 84  [0x1020864c0]  OrderMatcher.cpp:101
+            ! : 1 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 640  [0x1020866ec]  OrderMatcher.cpp:116
+            ! : 1 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 748  [0x102086758]  OrderMatcher.cpp:125
+            ! : 1 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 756  [0x102086760]  OrderMatcher.cpp:126
+            ! : 1 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 384  [0x1020865ec]  OrderMatcher.cpp:139
+            ! : 1 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 500  [0x102086660]  OrderMatcher.cpp:148
+            ! : 1 InstrumentOrderMatcher::addOrder(Order)  (in engine_tests) + 1968  [0x102086c1c]  OrderMatcher.cpp:166
+            ! 7 InstrumentOrderMatcher::handleOrder(Order)  (in engine_tests) + 652,664,...  [0x102086408,0x102086414,...]  OrderMatcher.cpp:0
+            ! 6 InstrumentOrderMatcher::handleOrder(Order)  (in engine_tests) + 48,36,...  [0x1020861ac,0x1020861a0,...]  OrderMatcher.cpp:72
+            ! 2 InstrumentOrderMatcher::handleOrder(Order)  (in engine_tests) + 0  [0x10208617c]  OrderMatcher.cpp:71
+            ! 1 InstrumentOrderMatcher::handleOrder(Order)  (in engine_tests) + 52  [0x1020861b0]  OrderMatcher.cpp:73
+            1000 OrderMatcher::start()  (in engine_tests) + 92  [0x1020873a8]  OrderMatcher.cpp:216
+            499 OrderMatcher::start()  (in engine_tests) + 140,124,...  [0x1020873d8,0x1020873c8,...]  OrderMatcher.cpp:217
+            180 OrderMatcher::start()  (in engine_tests) + 412  [0x1020874e8]  OrderMatcher.cpp:223
+            ! 180 std::make_unique[abi:nqe230107]<InstrumentOrderMatcher, std::shared_ptr<SPSC<L2Data, 4194304, false>>&, std::shared_ptr<SPSC<MatchedOrder, 4194304, false>>&, std::shared_ptr<MetricsRecorder>&, 0>(std::shared_ptr<SPSC<L2Data, 4194304, false>>&, std::shared_ptr<SPSC<MatchedOrder, 4194304, false>>&, std::shared_ptr<MetricsRecorder>&)  (in engine_tests) + 156  [0x1020876e8]  unique_ptr.h:708
+            !   179 InstrumentOrderMatcher::InstrumentOrderMatcher(std::shared_ptr<SPSC<L2Data, 4194304, false>>, std::shared_ptr<SPSC<MatchedOrder, 4194304, false>>, std::shared_ptr<MetricsRecorder>)  (in engine_tests) + 72  [0x102085cb8]  OrderMatcher.cpp:12
+            !   : 158 BufferMemoryPool<128ul, 1073741824ul>::BufferMemoryPool()  (in engine_tests) + 76  [0x102087f64]  BufferAllocator.hpp:13
+            !   : | 158 __bzero  (in libsystem_platform.dylib) + 64,68  [0x18b8b50d0,0x18b8b50d4]
+            !   : 10 BufferMemoryPool<128ul, 1073741824ul>::BufferMemoryPool()  (in engine_tests) + 140,128  [0x102087fa4,0x102087f98]  BufferAllocator.hpp:15
+            !   : 8 BufferMemoryPool<128ul, 1073741824ul>::BufferMemoryPool()  (in engine_tests) + 172  [0x102087fc4]  BufferAllocator.hpp:15
+            !   : | 8 std::vector<std::byte*>::emplace_back[abi:nqe230107]<std::byte*>(std::byte*&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests) + 156  [0x1020880d0]  vector.h:1086
+            !   : |   8 _platform_memmove  (in libsystem_platform.dylib) + 88  [0x18b8b5418]
+            !   : 3 BufferMemoryPool<128ul, 1073741824ul>::BufferMemoryPool()  (in engine_tests) + 152  [0x102087fb0]  BufferAllocator.hpp:14
+            !   1 InstrumentOrderMatcher::InstrumentOrderMatcher(std::shared_ptr<SPSC<L2Data, 4194304, false>>, std::shared_ptr<SPSC<MatchedOrder, 4194304, false>>, std::shared_ptr<MetricsRecorder>)  (in engine_tests) + 216  [0x102085d48]  OrderMatcher.cpp:19
+            !     1 std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__do_rehash[abi:nqe230107]<true>(unsigned long)  (in engine_tests) + 108  [0x10208826c]  __hash_table:1754
+            !       1 __bzero  (in libsystem_platform.dylib) + 68  [0x18b8b50d4]
+            38 OrderMatcher::start()  (in engine_tests) + 184,228,...  [0x102087404,0x102087430,...]  OrderMatcher.cpp:218
+            11 OrderMatcher::start()  (in engine_tests) + 232,304,...  [0x102087434,0x10208747c,...]  OrderMatcher.cpp:219
+            5 OrderMatcher::start()  (in engine_tests) + 536,524,...  [0x102087564,0x102087558,...]  OrderMatcher.cpp:227
+            2 OrderMatcher::start()  (in engine_tests) + 72,80  [0x102087394,0x10208739c]  OrderMatcher.cpp:228
+
+Total number in stack (recursive counted multiple, when >=5):
+        17       _platform_memmove  (in libsystem_platform.dylib) + 0  [0x18b8b53c0]
+        15       _xzm_free  (in libsystem_malloc.dylib) + 0  [0x18b6c906c]
+        14       malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 0  [0x18b6bc310]
+        12       operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 80  [0x18b8628b8]
+        10       <deduplicated_symbol>  (in libsystem_malloc.dylib) + 0  [0x18b6c80d4]
+        9       DYLD-STUB$$rand  (in engine_tests) + 0  [0x1020c8ba4]
+        9       _free  (in libsystem_malloc.dylib) + 0  [0x18b6d8c4c]
+        9       _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18b6c91cc]
+        9       _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 0  [0x18b6c88c0]
+        9       operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib) + 0  [0x18b862868]
+        8       __bzero  (in libsystem_platform.dylib) + 0  [0x18b8b5090]
+        8       _platform_memset  (in libsystem_platform.dylib) + 0  [0x18b8b50f0]
+        8       _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib) + 0  [0x18b6cf558]
+        8       malloc_type_aligned_alloc  (in libsystem_malloc.dylib) + 168  [0x18b6bc3b8]
+        8       rand  (in libsystem_c.dylib) + 0  [0x18b74a3c8]
+        7       _xzm_memalign  (in libsystem_malloc.dylib) + 0  [0x18b6c8a80]
+        7       mach_absolute_time  (in libsystem_kernel.dylib) + 0  [0x18b8680a0]
+        6       DYLD-STUB$$free  (in libc++abi.dylib) + 0  [0x18b862bd0]
+        6       new(unsigned long, std::align_val_t)  (in engine_tests) + 0  [0x1020c8820]
+        6       std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests) + 0  [0x1020885e4]  __hash_table:1942
+        5       DYLD-STUB$$malloc_type_aligned_alloc  (in libc++abi.dylib) + 0  [0x18b862bf0]
+        5       _xzm_free  (in libsystem_malloc.dylib) + 1048  [0x18b6c9484]
+        5       _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib) + 116  [0x18b6cf5cc]
+        5       std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests) + 0  [0x102083734]  __tree:321
+
+Sort by top of stack, same collapsed (when >= 5):
+        std::__thread_proxy[abi:nqe230107]<std::tuple<std::unique_ptr<std::__thread_struct>, OrderMatcherTest_PerformanceTest_Test::TestBody()::$_1>>(void*)  (in engine_tests)        3752
+        std::__thread_proxy[abi:nqe230107]<std::tuple<std::unique_ptr<std::__thread_struct>, OrderMatcherTest_PerformanceTest_Test::TestBody()::$_0>>(void*)  (in engine_tests)        3438
+        OrderMatcher::start()  (in engine_tests)        1555
+        OrderMatcherTest_PerformanceTest_Test::TestBody()  (in engine_tests)        1377
+        InstrumentOrderMatcher::addOrder(Order)  (in engine_tests)        847
+        _platform_memmove  (in libsystem_platform.dylib)        791
+        mach_continuous_time  (in libsystem_kernel.dylib)        581
+        std::__tree<std::pair<unsigned long long, std::pair<unsigned long long, Order>>>::__find_leaf_high[abi:nqe230107](std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::pair<unsigned long long, std::pair<unsigned long long, Order>> const&)  (in engine_tests)        477
+        std::__tree<std::pair<unsigned long long, std::pair<long long, Order>>, std::greater<void>>::__find_leaf_high[abi:nqe230107](std::__tree_end_node<std::__tree_node_base<void*>*>*&, std::pair<unsigned long long, std::pair<long long, Order>> const&)  (in engine_tests)        406
+        _xzm_xzone_thread_cache_fill_and_malloc  (in libsystem_malloc.dylib)        218
+        std::__tree_remove[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests)        198
+        std::__tree_balance_after_insert[abi:nqe230107]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in engine_tests)        194
+        __bzero  (in libsystem_platform.dylib)        166
+        InstrumentOrderMatcher::handleMatchedOrder(void*, MatchedOrder const&)  (in engine_tests)        156
+        _xzm_free  (in libsystem_malloc.dylib)        110
+        <deduplicated_symbol>  (in libsystem_malloc.dylib)        82
+        _xzm_xzone_malloc  (in libsystem_malloc.dylib)        81
+        malloc_type_aligned_alloc  (in libsystem_malloc.dylib)        75
+        std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__erase_unique[abi:nqe230107]<unsigned long long>(unsigned long long const&)  (in engine_tests)        56
+        _platform_memset  (in libsystem_platform.dylib)        43
+        operator new(unsigned long, std::align_val_t)  (in libc++abi.dylib)        38
+        std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::remove[abi:nqe230107](std::__hash_const_iterator<std::__hash_node<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>, void*>*>)  (in engine_tests)        34
+        clock_gettime  (in libsystem_c.dylib)        33
+        _free  (in libsystem_malloc.dylib)        32
+        InstrumentOrderMatcher::PriceLevel::matchOrder(Order&)  (in engine_tests)        30
+        randomOrder(OrderSide, unsigned long long)  (in engine_tests)        29
+        std::__tree<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__map_value_compare<unsigned long long, std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>>, BufferAllocator<std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>, BufferMemoryPool<128ul, 1073741824ul>>>::__construct_node[abi:nqe230107]<unsigned long long&, InstrumentOrderMatcher::PriceLevel>(unsigned long long&, InstrumentOrderMatcher::PriceLevel&&)  (in engine_tests)        28
+        std::__hash_table<std::__hash_value_type<unsigned long long, std::__list_iterator<Order, void*>>>::__emplace_unique[abi:nqe230107]<unsigned long long&, std::__list_iterator<Order, void*>&>(unsigned long long&, std::__list_iterator<Order, void*>&)::'lambda'(unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&)::operator()[abi:nqe230107](unsigned long long const&, unsigned long long&, std::__list_iterator<Order, void*>&) const  (in engine_tests)        27
+        rand  (in libsystem_c.dylib)        25
+        mach_absolute_time  (in libsystem_kernel.dylib)        24
+        _xzm_memalign  (in libsystem_malloc.dylib)        23
+        new(unsigned long, std::align_val_t)  (in engine_tests)        23
+        std::vector<Order>::emplace_back[abi:nqe230107]<Order>(Order&&)::'lambda0'()::operator()[abi:nqe230107]() const  (in engine_tests)        23
+        DYLD-STUB$$malloc_type_aligned_alloc  (in libc++abi.dylib)        18
+        InstrumentOrderMatcher::handleOrder(Order)  (in engine_tests)        16
+        DYLD-STUB$$rand  (in engine_tests)        14
+        clock_gettime_nsec_np  (in libsystem_c.dylib)        14
+        std::__tree<std::pair<unsigned long long, std::pair<long long, Order>>, std::greater<void>>::__emplace_multi[abi:nqe230107]<unsigned long long&, std::pair<unsigned long long, Order>>(unsigned long long&, std::pair<unsigned long long, Order>&&)  (in engine_tests)        14
+        BufferMemoryPool<128ul, 1073741824ul>::BufferMemoryPool()  (in engine_tests)        13
+        malloc_type_malloc  (in libsystem_malloc.dylib)        12
+        DYLD-STUB$$std::chrono::steady_clock::now()  (in engine_tests)        9
+        _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib)        9
+        mach_timebase_info  (in libsystem_kernel.dylib)        9
+        std::__tree<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__map_value_compare<unsigned long long, std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>>, BufferAllocator<std::pair<unsigned long long const, InstrumentOrderMatcher::PriceLevel>, BufferMemoryPool<128ul, 1073741824ul>>>::erase[abi:nqe230107](std::__tree_const_iterator<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, std::__tree_node<std::__value_type<unsigned long long, InstrumentOrderMatcher::PriceLevel>, void*>*, long>)  (in engine_tests)        8
+        DYLD-STUB$$free  (in libc++abi.dylib)        7
+        DYLD-STUB$$_platform_bzero  (in libsystem_malloc.dylib)        6
+        delete(void*, std::align_val_t)  (in libc++abi.dylib)        5
+        std::chrono::steady_clock::now()  (in libc++.1.dylib)        5
+
+Binary Images:
+       0x10207c000 -        0x1020d516f +engine_tests (0) <53631FC4-30B6-3B06-BB75-9BA71C36552D> /Users/*/Desktop/*/engine_tests
+       0x18b448000 -        0x18b49ab4b  libobjc.A.dylib (951.7) <2E858E25-1FF6-3DA6-84F6-911630620512> /usr/lib/libobjc.A.dylib
+       0x18b49b000 -        0x18b4cfb34  libdyld.dylib (1376.6) <2C3C5F75-3686-39A1-9202-BD4D2133379D> /usr/lib/system/libdyld.dylib
+       0x18b4d0000 -        0x18b575ec7  dyld (1.0.0 - 1376.6) <9F682DCF-340C-3BFA-BCDD-DD702F30313E> /usr/lib/dyld
+       0x18b576000 -        0x18b579228  libsystem_blocks.dylib (96) <2EA73169-CF76-3DD1-9869-F23C8B338022> /usr/lib/system/libsystem_blocks.dylib
+       0x18b57a000 -        0x18b5ce51f  libxpc.dylib (3102.100.102) <618039C8-9965-3782-A7D2-90FD4C3DD66F> /usr/lib/system/libxpc.dylib
+       0x18b5cf000 -        0x18b5ef9bf  libsystem_trace.dylib (1861.100.19) <08629650-54FC-3AA6-910E-EACA563804D0> /usr/lib/system/libsystem_trace.dylib
+       0x18b5f0000 -        0x18b69ddaf  libcorecrypto.dylib (1922.101.2) <D1EC203E-9B2E-391B-8DE3-7C58F0589437> /usr/lib/system/libcorecrypto.dylib
+       0x18b69e000 -        0x18b6ee1d7  libsystem_malloc.dylib (812.100.31) <2AD21BE3-FFDB-31D5-A3D7-2F7F672D6E92> /usr/lib/system/libsystem_malloc.dylib
+       0x18b6ef000 -        0x18b73623f  libdispatch.dylib (1542.100.32) <E17AA23F-DB2A-3302-B14C-F6B08C540FCF> /usr/lib/system/libdispatch.dylib
+       0x18b737000 -        0x18b739ffb  libsystem_featureflags.dylib (103) <0DE01F76-4B36-35A2-98F9-43DD147EDD95> /usr/lib/system/libsystem_featureflags.dylib
+       0x18b73a000 -        0x18b7baef7  libsystem_c.dylib (1752.100.10) <66EBD321-6899-3863-BA24-5CFC3076A0CB> /usr/lib/system/libsystem_c.dylib
+       0x18b7bb000 -        0x18b84bae7  libc++.1.dylib (2100.43) <1E9541EC-C564-38CB-BED6-46F708E8D863> /usr/lib/libc++.1.dylib
+       0x18b84c000 -        0x18b86675f  libc++abi.dylib (2100.43) <E8D325ED-3B97-325E-B494-B1B0FF93D133> /usr/lib/libc++abi.dylib
+       0x18b867000 -        0x18b8a428f  libsystem_kernel.dylib (12377.101.15) <51565B39-F595-3E96-A217-FEF29815057A> /usr/lib/system/libsystem_kernel.dylib
+       0x18b8a5000 -        0x18b8b1b3b  libsystem_pthread.dylib (539.100.4) <E7A73008-0C09-31E3-9DD9-0C61652F0E85> /usr/lib/system/libsystem_pthread.dylib
+       0x18b8b2000 -        0x18b8ba8f3  libsystem_platform.dylib (375.100.10) <D93EC420-F465-3A3A-916D-A04AF9B023EB> /usr/lib/system/libsystem_platform.dylib
+       0x18b8bb000 -        0x18b8ea6eb  libsystem_info.dylib (600) <201FD67C-3DF6-3788-B132-A69CAA2AA3D7> /usr/lib/system/libsystem_info.dylib
+       0x18f880000 -        0x18f889e5f  libsystem_darwin.dylib (1752.100.10) <D5BA0CAB-F283-3620-AAA9-1EEB718E1BA8> /usr/lib/system/libsystem_darwin.dylib
+       0x18fceb000 -        0x18fcfcf5b  libsystem_notify.dylib (348.100.7) <9F46F30B-B7C0-3DD7-AC38-57B78C7971FF> /usr/lib/system/libsystem_notify.dylib
+       0x191fb5000 -        0x191fcff5b  libsystem_networkextension.dylib (2226.101.1) <85169C7B-48DD-3542-AD38-F1B88EA2A95A> /usr/lib/system/libsystem_networkextension.dylib
+       0x192052000 -        0x192069fdf  libsystem_asl.dylib (406) <6427D987-7938-3278-8C14-10FB9C06BBD5> /usr/lib/system/libsystem_asl.dylib
+       0x193c0d000 -        0x193c15387  libsystem_symptoms.dylib (2169.100.30) <28B6E34E-9C7D-3437-A3F1-A3C979DE579A> /usr/lib/system/libsystem_symptoms.dylib
+       0x197ea8000 -        0x197ee025f  libsystem_containermanager.dylib (725.100.37) <14750F95-BB3A-3654-8610-A05A454643A8> /usr/lib/system/libsystem_containermanager.dylib
+       0x1992b8000 -        0x1992bc5d7  libsystem_configuration.dylib (1405.100.8) <634F597D-F8BD-3C00-B967-86047FC15D14> /usr/lib/system/libsystem_configuration.dylib
+       0x1992bd000 -        0x1992c38cf  libsystem_sandbox.dylib (2680.100.174) <AF76231D-EADC-3399-9414-6AD90FB4EA89> /usr/lib/system/libsystem_sandbox.dylib
+       0x19a903000 -        0x19a9061fb  libquarantine.dylib (196.100.8) <268FEB6E-A237-3050-BFFF-AE3A66B7EAD4> /usr/lib/system/libquarantine.dylib
+       0x19b0a2000 -        0x19b0a8d03  libsystem_coreservices.dylib (191.4.5) <7129349D-04F9-3C3C-BF37-3082C1468654> /usr/lib/system/libsystem_coreservices.dylib
+       0x19b627000 -        0x19b664a77  libsystem_m.dylib (3312.100.1) <83B173CD-7F32-3901-8E67-C0B2676BE015> /usr/lib/system/libsystem_m.dylib
+       0x19b666000 -        0x19b669527  libmacho.dylib (1376.6) <9729ECEA-0A08-32E3-8BDB-B42FC15FF258> /usr/lib/system/libmacho.dylib
+       0x19b683000 -        0x19b6903a7  libcommonCrypto.dylib (600035) <710EC5FA-F77C-3646-A9E3-C037C42E1539> /usr/lib/system/libcommonCrypto.dylib
+       0x19b691000 -        0x19b69aca3  libunwind.dylib (2100.2) <FB0518B9-DF0F-3A03-A74B-AF1B21C26F8B> /usr/lib/system/libunwind.dylib
+       0x19b6a3000 -        0x19b6ad7ff  libcopyfile.dylib (240) <0B7FF027-5579-3CBF-A12B-68A4FD36641C> /usr/lib/system/libcopyfile.dylib
+       0x19b6ae000 -        0x19b6b1987  libcompiler_rt.dylib (103.3) <65E29E6E-7042-3F73-A1D2-F2C4EBCD7524> /usr/lib/system/libcompiler_rt.dylib
+       0x19b6b2000 -        0x19b6b678b  libsystem_collections.dylib (1752.100.10) <B81193DE-3BEC-3340-86D0-DB7F3683D135> /usr/lib/system/libsystem_collections.dylib
+       0x19b6b7000 -        0x19b6ba4cf  libsystem_secinit.dylib (168.100.7) <A6B77B36-195D-33F8-8058-FE0B5BFA9D37> /usr/lib/system/libsystem_secinit.dylib
+       0x19b6bb000 -        0x19b6bdbf7  libremovefile.dylib (85.100.6) <BD89B1A3-0D06-3881-B5E1-EFC6CFBDFCC1> /usr/lib/system/libremovefile.dylib
+       0x19b6be000 -        0x19b6bef27  libkeymgr.dylib (31) <DE8F8219-0072-35C2-8932-C065491ED15D> /usr/lib/system/libkeymgr.dylib
+       0x19b6bf000 -        0x19b6c7e3f  libsystem_dnssd.dylib (2881.100.56.0.1) <DEC8BDD2-366C-3BF9-A123-35744DB06354> /usr/lib/system/libsystem_dnssd.dylib
+       0x19b6c8000 -        0x19b6cd09b  libcache.dylib (95) <4D6833A3-C910-3A76-AA8A-303F698B36BF> /usr/lib/system/libcache.dylib
+       0x19b6ce000 -        0x19b6cfce3  libSystem.B.dylib (1356) <E05F5341-06B7-365E-8014-E9CD64C352FE> /usr/lib/libSystem.B.dylib
+       0x28dfb1000 -        0x28dfb8349  libRosetta.dylib (367.5) <2FC1EF06-04C4-35FC-8DC3-BEA1E9FBD63F> /usr/lib/libRosetta.dylib
+       0x28fc8e000 -        0x28fc91a4b  libsystem_darwindirectory.dylib (122) <CCAA2170-32DD-34BD-A927-32DF30893969> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x28fc92000 -        0x28fc9b5a7  libsystem_eligibility.dylib (319.101.1) <2D19994A-87BB-34B8-A343-CB8DD47FF110> /usr/lib/system/libsystem_eligibility.dylib
+       0x28fc9c000 -        0x28fca38db  libsystem_sanitizers.dylib (26) <FCB93D2F-4437-3089-A43F-A19BC23DD65B> /usr/lib/system/libsystem_sanitizers.dylib
+       0x28fca4000 -        0x28fca4bb7  libsystem_trial.dylib (474.2.18) <5BB81430-4E33-3160-94D2-1FFB2B614DB2> /usr/lib/system/libsystem_trial.dylib
